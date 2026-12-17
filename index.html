@@ -1414,7 +1414,7 @@
     @media(max-width:1000px){ .island-grid,.badge-grid{grid-template-columns:repeat(3,1fr)} }
     @media(max-width:880px){ .game-layout{grid-template-columns:1fr} .play-head{flex-direction:column;align-items:flex-start;gap:18px} }
     /* 锚点跳转避开固定导航（移动端导航约 70px 高） */
-    #top, #islands, #playground, #badges { scroll-margin-top: 70px; }
+    #top, #islands, #playground, #wonder, #badges { scroll-margin-top: 70px; }
 
     @media(max-width:640px){
       .island-grid,.badge-grid{grid-template-columns:repeat(2,1fr)}
@@ -1547,6 +1547,26 @@
       .special-card{padding:24px}
       .special-title{font-size:26px}
     }
+
+    /* 神奇的互动科普模块 */
+    .wonder-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .wonder-card{padding:32px;border-radius:var(--radius-cards);border:1px solid var(--color-hairline-mist);cursor:pointer;transition:transform .3s var(--ease-out),border-color .3s ease,background-color .3s ease}
+    .wonder-card:hover{transform:translateY(-6px);border-color:var(--color-fresh-grass)}
+    .wonder--wind,.wonder--engine{--wonder-bg:#F5E210;background:#F5E210}
+    .wonder--wind:hover,.wonder--engine:hover{--wonder-bg:#e8d60d;background:#e8d60d}
+    .wonder-icon{width:66px;height:66px;margin-bottom:12px;color:var(--color-ink-black)}
+    .wonder-icon svg{width:100%;height:100%;display:block}
+    .spin-wind{transform-origin:32px 28px;transition:transform 1.2s var(--ease-out)}
+    .spin-engine{transform-origin:19px 28px;transition:transform 1.2s var(--ease-out)}
+    .wonder-card:hover .spin-wind{transform:rotate(120deg)}
+    .wonder-card:hover .spin-engine{transform:rotate(180deg)}
+    .wonder-card h3{margin:0 0 8px;font-size:24px}
+    .wonder-card p{margin:0 0 16px;color:var(--color-stone-gray);font-size:15px}
+    .wonder-go{font-weight:600;color:#4a8f2a}
+    @media(max-width:640px){
+      .wonder-grid{grid-template-columns:1fr}
+      .wonder-card{padding:24px}
+    }
     @media(max-width:640px){
       .up-modal{padding:24px 20px;border-radius:24px}
       .up-opts{grid-template-columns:1fr}
@@ -1675,6 +1695,55 @@
             </article>
           </div>
           <div id="specialGame"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="wonder" style="background:var(--color-cream-paper)">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <h2>✨ 神奇的互动科普</h2>
+          <p>走进身边的科学，看看风与飞机里藏着哪些秘密。</p>
+        </div>
+        <div class="wonder-grid reveal">
+          <article class="wonder-card wonder--wind" data-mod="wind" tabindex="0" role="button">
+            <div class="wonder-icon">
+              <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M30 30 L34 30 L37 57 L27 57 Z" fill="currentColor"/>
+                <g class="spin-wind" fill="currentColor">
+                  <path d="M32 28 C34.2 20 33.6 10 32 4 C30.4 10 29.8 20 32 28 Z"/>
+                  <path d="M32 28 C34.2 20 33.6 10 32 4 C30.4 10 29.8 20 32 28 Z" transform="rotate(120 32 28)"/>
+                  <path d="M32 28 C34.2 20 33.6 10 32 4 C30.4 10 29.8 20 32 28 Z" transform="rotate(240 32 28)"/>
+                </g>
+                <circle cx="32" cy="28" r="4.6" fill="currentColor"/>
+                <rect x="21" y="57" width="22" height="3" rx="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>风力发电</h3>
+            <p>风是怎么变成电的？一起揭开风力发电的秘密。</p>
+            <span class="wonder-go">开始探索 →</span>
+          </article>
+          <article class="wonder-card wonder--engine" data-mod="engine" tabindex="0" role="button">
+            <div class="wonder-icon">
+              <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M28 15 L28 6 L44 6 L44 15" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M10 22 C10 17 14 15 19 15 L42 15 C51 15 56 21 57 28 C56 35 51 41 42 41 L19 41 C14 41 10 39 10 34 Z" fill="currentColor"/>
+                <circle cx="19" cy="28" r="8.2" fill="var(--wonder-bg)"/>
+                <g class="spin-engine" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                  <path d="M19 28 L19 20.8"/>
+                  <path d="M19 28 L25.2 24.4"/>
+                  <path d="M19 28 L25.2 31.6"/>
+                  <path d="M19 28 L19 35.2"/>
+                  <path d="M19 28 L12.8 31.6"/>
+                  <path d="M19 28 L12.8 24.4"/>
+                </g>
+                <circle cx="19" cy="28" r="2.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>飞机发动机</h3>
+            <p>飞机为什么能飞上天空？认识强大的发动机。</p>
+            <span class="wonder-go">开始探索 →</span>
+          </article>
         </div>
       </div>
     </section>
@@ -2215,6 +2284,20 @@ function finishSpecial(mod,right){
 }
 document.querySelectorAll(".special-card").forEach(card=>{
   const go=()=>openSpecial(card.dataset.mod);
+  card.addEventListener("click",go);
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+});
+
+/* ===== 神奇的互动科普：卡片点击跳转 3D 交互演示 ===== */
+const WONDER_LINKS={
+  wind:"风力发电机工作原理_3D交互演示.html",
+  engine:"飞机发动机工作原理_3D交互演示.html"
+};
+document.querySelectorAll(".wonder-card").forEach(card=>{
+  const go=()=>{
+    const url=WONDER_LINKS[card.dataset.mod];
+    if(url)window.open(url,"_blank");
+  };
   card.addEventListener("click",go);
   card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
 });
