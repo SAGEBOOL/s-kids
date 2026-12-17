@@ -2197,7 +2197,7 @@ function finishSpecial(mod,right){
   const wasDone=!!specialDone[mod];
   if(!wasDone){state.stars+=10;save();specialDone[mod]=true;localStorage.setItem(SPECIAL_KEY,JSON.stringify(specialDone))}
   const jumpPages={
-    sail:{label:"开始航海探险",url:"file:///Volumes/D/自媒体/小学课件/离线单文件版/教材互动冒险游戏-离线单文件.html"},
+    sail:{label:"开始航海探险",url:"sail-adventure.html"},
     steve:{label:"开始环岛冒险",url:"steve-ride.html"}
   };
   const jp=jumpPages[mod];
