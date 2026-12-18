@@ -184,6 +184,7 @@ nav.scrolled{background:rgba(27,67,50,.96)}
 .hero-neon path{
   fill:none;stroke-linecap:round;stroke-linejoin:round;
   vector-effect:non-scaling-stroke;
+  stroke-dasharray:0 99999; /* 默认隐藏，随滑板前移逐段显现 */
 }
 .hero-neon .neon-glow{
   stroke:rgba(82,255,170,.55);stroke-width:8;
@@ -3198,33 +3199,45 @@ window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');
     const cr=(a,b,c,d)=>0.5*((2*b)+(-a+c)*f+(2*a-5*b+4*c-d)*f*f+(-a+3*b-3*c+d)*f*f*f);
     return [cr(p0[0],p1[0],p2[0],p3[0]),cr(p0[1],p1[1],p2[1],p3[1])];
   }
-  /* 用同一组坐标生成荧光线条路径 */
+  /* 用同一组坐标生成荧光线条路径；按累计弧长精确定位光迹头 */
   const neon=document.getElementById('heroNeon');
-  let totalLen=0;
+  let totalLen=0, arc=[], SAMP=160;
+  /* 与 place() 完全一致的角色坐标（含右侧 clamp），确保光迹不跑到角色前面 */
+  function screenPoint(t){
+    const w=hero.clientWidth,h=hero.clientHeight;
+    const [px,py]=pointAt(Math.max(0,Math.min(1,t)));
+    return [Math.min(px*w, w-skater.offsetWidth-6), py*h];
+  }
   function drawNeon(){
     if(!neon)return;
     const w=hero.clientWidth,h=hero.clientHeight;
     neon.setAttribute('viewBox',`0 0 ${w} ${h}`);
-    let d='';
-    for(let s=0;s<=120;s++){
-      const [px,py]=pointAt(s/120);
-      d+=(s===0?'M':'L')+(px*w).toFixed(1)+' '+(py*h).toFixed(1)+' ';
+    let d='';arc=[0];
+    for(let s=0;s<=SAMP;s++){
+      const [x,y]=screenPoint(s/SAMP);
+      d+=(s===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)+' ';
+      if(s>0){const [px,py]=screenPoint((s-1)/SAMP);arc[s]=arc[s-1]+Math.hypot(x-px,y-py)}
     }
+    totalLen=arc[SAMP];
     const glow=document.getElementById('neonGlow'),core=document.getElementById('neonCore');
     if(glow)glow.setAttribute('d',d);
     if(core)core.setAttribute('d',d);
-    if(glow&&glow.getTotalLength)totalLen=glow.getTotalLength();
   }
-  /* 只显示滑板身后一段光迹：dash 窗口随进度前移 */
+  /* 光迹头严格 = 角色当前位置（按弧长），只露身后一段；t=0 时完全隐藏 */
   function trail(t){
     const glow=document.getElementById('neonGlow'),core=document.getElementById('neonCore');
     if(!glow||!core||!totalLen)return;
-    const head=totalLen*t;                      /* 光迹头 = 滑板当前位置 */
-    const len=Math.min(totalLen*0.34, 420);     /* 尾迹长度 */
+    const f=Math.max(0,Math.min(1,t))*SAMP, i=Math.min(Math.floor(f),SAMP-1), frac=f-i;
+    const head=arc[i]+(arc[i+1]-arc[i])*frac;   /* 角色所在弧长 */
+    if(head<=0.5){
+      [glow,core].forEach(el=>{el.style.strokeDasharray='0 99999';el.style.strokeDashoffset='0'});
+      return;
+    }
+    const len=Math.min(totalLen*0.30, 360);     /* 身后光迹长度 */
     const tail=Math.max(0,head-len);
     [glow,core].forEach(el=>{
-      el.style.strokeDasharray=`${Math.max(0.1,head-tail)} ${totalLen+10}`;
-      el.style.strokeDashoffset=String(-tail);
+      el.style.strokeDasharray=`${(head-tail).toFixed(1)} 99999`;
+      el.style.strokeDashoffset=String(-tail.toFixed(1));
     });
   }
   drawNeon();trail(0);
