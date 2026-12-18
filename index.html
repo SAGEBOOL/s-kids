@@ -1408,12 +1408,17 @@ section[id]{scroll-margin-top:76px}
 .island-card p{font-size:.9rem;color:var(--pale);line-height:1.6;margin:0 0 1rem;opacity:.9}
 .island-state{display:inline-block;padding:.25rem .8rem;border-radius:10px;background:rgba(255,255,255,.12);color:var(--gold);font-size:.78rem;font-weight:700}
 .island-card[data-done="1"] .island-state{color:var(--bright)}
-.flip-toggle{position:absolute;right:12px;top:12px;z-index:6;font-size:.72rem;padding:.3rem .7rem;border:1px solid rgba(82,183,136,.3);border-radius:20px;background:rgba(13,32,24,.7);color:var(--pale);cursor:pointer}
-.flip-toggle:hover,.island-card.flipped .flip-toggle{background:var(--forest);color:#fff}
-.flip-back h4{font-size:1.05rem;color:var(--gold);margin:0 0 .8rem;padding-right:70px}
+.flip-hint{font-size:.72rem;color:var(--gold);opacity:.75;margin-top:.5rem;align-self:flex-end}
+.flip-back h4{font-size:1.05rem;color:var(--gold);margin:0 0 .8rem}
 .flip-back ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;flex:1;overflow:auto}
 .flip-back li{font-size:.82rem;color:var(--pale);line-height:1.5}
-.flip-tip{font-size:.72rem;color:var(--gold);margin-top:.6rem}
+.flip-back-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.6rem}
+.go-challenge{
+  padding:.45rem 1rem;border-radius:20px;cursor:pointer;
+  background:var(--forest);color:#fff;border:1px solid var(--bright);
+  font-size:.78rem;font-weight:700;transition:background .25s;
+}
+.go-challenge:hover{background:var(--bright);color:#0d2018}
 
 /* 游乐场：特别挑战 + 完整答题面板 */
 .play-intro{text-align:center;margin-bottom:2rem}
@@ -2015,30 +2020,43 @@ function renderStats(){
 function renderIslands(){
   document.getElementById("islandGrid").innerHTML=Object.entries(ISLANDS).map(([k,v],idx)=>{
     const know=(v.rounds[0].know||[]).map(x=>stripHTML(x[1])).slice(0,4);
-    return `<article class="island-card" data-key="${k}" tabindex="0" role="button" aria-label="进入${v.name}">
+    return `<article class="island-card" data-key="${k}" tabindex="0" role="button" aria-label="翻转查看${v.name}知识">
       <span class="rf-num" aria-hidden="true">${String(idx+1).padStart(2,"0")}</span>
-      <button class="flip-toggle" type="button" aria-label="翻转查看知识">↻ 知识</button>
       <div class="flip-inner">
         <div class="flip-front">
           <div class="island-thumb ${v.thumb}"><span>${v.icon}</span></div>
           <h3>${v.name}</h3><p>${v.desc}</p>
           <span class="island-state">开始挑战 →</span>
+          <span class="flip-hint">点击翻转 ↻</span>
         </div>
         <div class="flip-back">
           <h4>${v.icon} ${v.name} · 知识锦囊</h4>
           <ul>${know.map(t=>`<li>· ${t}</li>`).join("")}</ul>
-          <span class="flip-tip">点右上角「↻」返回 · 点击卡片进入挑战 →</span>
+          <div class="flip-back-foot">
+            <button class="go-challenge" type="button">开始挑战 →</button>
+            <span class="flip-hint">点击翻转 ↻ 返回</span>
+          </div>
         </div>
       </div>
     </article>`;
   }).join("");
   document.querySelectorAll(".island-card").forEach(el=>{
-    const go=e=>{
-      if(e&&e.target&&e.target.closest(".flip-toggle"))return; /* 知识翻转按钮不进入岛屿 */
-      openIsland(el.dataset.key);
+    /* 整卡点击翻转（沿用雨林卡互动）；背面「开始挑战」进入岛屿 */
+    const flip=e=>{
+      if(e&&e.target&&e.target.closest(".go-challenge"))return; /* 进入按钮不触发翻转 */
+      el.classList.toggle("flipped");
     };
-    el.addEventListener("click",go);
-    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}});
+    el.addEventListener("click",flip);
+    el.addEventListener("keydown",e=>{
+      if(e.target!==el)return; /* 避免背面按钮上的按键冒泡误触翻转 */
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();flip(e)}
+    });
+    const goBtn=el.querySelector(".go-challenge");
+    if(goBtn)goBtn.addEventListener("click",e=>{
+      e.preventDefault();e.stopPropagation();
+      el.classList.remove("flipped");
+      openIsland(el.dataset.key);
+    });
   });
 }
 function renderBadges(){
@@ -2866,19 +2884,6 @@ renderIslands();renderBadges();renderStats();
     scrollHint.addEventListener("click",goIslands);
     scrollHint.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();goIslands()}});
   }
-
-  /* 岛屿翻转卡：仅点击「知识」按钮翻转，鼠标经过不再误翻（雨林翻转卡效果） */
-  document.querySelectorAll(".island-card").forEach(card=>{
-    const btn=card.querySelector(".flip-toggle");
-    card.addEventListener("click",e=>{
-      if(e.target.closest(".flip-toggle")){
-        e.preventDefault();e.stopPropagation();
-        const on=card.classList.toggle("flipped");
-        if(btn)btn.textContent=on?"↩ 返回":"↻ 知识";
-        rfToast(on?"📚 知识锦囊已展开 · 再点一次返回":"已返回岛屿正面");
-      }
-    });
-  });
 
   /* Preloader */
   const preloader=document.getElementById("preloader");
