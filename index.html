@@ -277,6 +277,13 @@ section{position:relative;z-index:2;padding:7rem 2rem}
   display:flex;align-items:center;justify-content:center;
   animation:ringRotate 24s linear infinite;
 }
+.ring-center{
+  width:62%;height:62%;border-radius:50%;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  animation:ringRotate 24s linear infinite reverse;
+  box-shadow:0 0 24px rgba(82,183,136,.35);
+}
+.ring-video{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;}
 @keyframes ringRotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .oasis-ring::before{
   content:'';position:absolute;inset:20px;border-radius:50%;
@@ -1526,7 +1533,7 @@ section[id]{scroll-margin-top:76px}
       <a href="#islands" class="btn-primary">🌍 认识六座岛</a>
     </div>
     <div class="reveal-right">
-      <div class="oasis-ring" id="oasisRing"><div class="ring-center">🔬</div></div>
+      <div class="oasis-ring" id="oasisRing"><div class="ring-center"><video class="ring-video" src="assets/skate-loop.mp4" autoplay loop muted playsinline preload="metadata"></video></div></div>
       <div class="fog-tracker reveal">
         <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--pale);margin-bottom:.5rem"><span>探险进度</span><span id="progressText">0 / 6</span></div>
         <div class="fog-bar" id="fogBar" style="width:0%"></div>
@@ -1552,7 +1559,7 @@ section[id]{scroll-margin-top:76px}
   <div class="section-inner">
     <div class="reveal">
       <div class="section-tag">Knowledge System</div>
-      <h2 class="section-title">六大学科<em>知识体系</em></h2>
+      <h2 class="section-title">六大科普<em>知识体系</em></h2>
       <p class="section-desc">每座岛分 5 个梯次，难度递进、题目不重复。切换标签查看各岛的知识地图。</p>
     </div>
     <div class="levels-tabs reveal" id="knowTabs"></div>
@@ -2977,6 +2984,18 @@ window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');
   links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('is-open');links.classList.remove('open');t.setAttribute('aria-expanded','false')}));
 })();
 
+</script>
+<script>
+/* 圆环视频自动播放兜底：部分浏览器拦截 autoplay 时，首次交互后补播 */
+(function(){
+  var v=document.querySelector('.ring-video');
+  if(!v) return;
+  function play(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  play();
+  ['click','touchstart','scroll','keydown'].forEach(function(e){
+    document.addEventListener(e,function once(){ play(); document.removeEventListener(e,once); },{passive:true});
+  });
+})();
 </script>
 </body>
 </html>
