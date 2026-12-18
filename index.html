@@ -978,6 +978,12 @@ section{position:relative;z-index:2;padding:7rem 2rem}
   font-size:1.05rem;color:var(--muted);margin-bottom:2.5rem;line-height:1.75;
 }
 .cta-btns{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap}
+.cta-skater{
+  width:110px;height:110px;margin:1.2rem auto 0;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));
+}
+.cta-skater video{width:100%;height:100%;object-fit:contain;display:block}
+@media(max-width:640px){.cta-skater{width:84px;height:84px}}
 
 /* ─────────────────────────────────────────────
    FOOTER
@@ -1516,7 +1522,8 @@ section[id]{scroll-margin-top:76px}
 .badge-card h4{margin:0 0 .3rem;font-size:1rem;color:#fff}
 .badge-card p{margin:0;font-size:.78rem;color:var(--muted)}
 .overall{display:flex;align-items:center;gap:1rem;margin-top:1.6rem;font-size:.9rem;color:var(--pale)}
-.overall .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.overall .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:visible;position:relative}
+.overall .bar .fog-walker{width:36px;height:36px;bottom:calc(100% - 2px)}
 .overall .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--bright),var(--gold));transition:width .5s ease}
 .benefits{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem}
 .chip{padding:.4rem 1rem;border-radius:20px;background:rgba(82,183,136,.12);border:1px solid rgba(82,183,136,.25);color:var(--pale);font-size:.82rem}
@@ -1796,7 +1803,7 @@ section[id]{scroll-margin-top:76px}
       <p class="section-desc" style="margin:0 auto">通关六座岛，集齐六枚徽章，解锁「科学小博士」称号。</p>
     </div>
     <div class="badge-grid reveal" id="badgeGrid"></div>
-    <div class="overall reveal"><span>探险进度</span><div class="bar"><i id="overallBar"></i></div><span id="progressText2">0 / 6</span></div>
+    <div class="overall reveal"><span>探险进度</span><div class="bar" id="overallWrap"><i id="overallBar"></i><div class="fog-walker" id="overallWalker" aria-hidden="true"><video src="assets/skate-loop-alpha.webm" autoplay loop muted playsinline preload="metadata"></video></div></div><span id="progressText2">0 / 6</span></div>
   </div>
 </section>
 
@@ -1812,6 +1819,9 @@ section[id]{scroll-margin-top:76px}
     </div>
     <p style="margin-top:2.5rem;font-size:1.4rem;color:#fff;font-weight:700">你就是小小科学家。</p>
     <p style="font-size:.9rem;color:var(--gold);letter-spacing:.12em;margin-top:.4rem">YOU ARE THE LITTLE SCIENTIST</p>
+    <div class="cta-skater" aria-hidden="true">
+      <video src="assets/skate-loop-alpha.webm" autoplay loop muted playsinline preload="metadata"></video>
+    </div>
   </div>
 </section>
 
@@ -2025,6 +2035,14 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(s)state={...state,...s}}cat
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStats()}
 function addStars(n){state.stars+=n;save();pulseStar();if(n)confettiBurst()}
 function pulseStar(){const e=document.getElementById("starCount");if(e)e.animate([{transform:"scale(1)"},{transform:"scale(1.25)"},{transform:"scale(1)"}],{duration:380,easing:"cubic-bezier(.34,1.56,.64,1)"})}
+/* 两个进度条上的滑板人偶：跟随各自进度条填充末端 */
+function syncWalkers(){
+  [['fogWalker','fogBar'],['overallWalker','overallBar']].forEach(([wid,bid])=>{
+    const w=document.getElementById(wid),b=document.getElementById(bid);
+    if(!w||!b||!b.parentElement)return;
+    w.style.left=(b.parentElement.clientWidth*parseFloat(b.style.width||'0')/100)+'px';
+  });
+}
 function renderStats(){
   document.getElementById("starCount").textContent=state.stars;
   document.getElementById("numStars").textContent=state.stars;
@@ -2033,6 +2051,7 @@ function renderStats(){
   const totalIslands=Object.keys(ISLANDS).length;
   document.getElementById("progressText").textContent=done+" / "+totalIslands;
   document.getElementById("overallBar").style.width=(done/totalIslands*100)+"%";
+  syncWalkers();
   document.querySelectorAll(".island-card").forEach(el=>{
     const k=el.dataset.key, r=state.round[k]||0;
     const complete=r>=TOTAL_ROUNDS;
@@ -3148,10 +3167,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&legalOverlay.classL
     const m=String(pt.textContent).match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;
     const pct=(+m[2]>0)?(+m[1]/+m[2]*100):0;
     const fb=document.getElementById('fogBar');if(fb)fb.style.width=pct+'%';
-    const fw=document.getElementById('fogWalker');
-    if(fw&&fb){const w=fb.parentElement.clientWidth;fw.style.left=(w*pct/100)+'px'}
-    const pt2=document.getElementById('progressText2');if(pt2)pt2.textContent=pt.textContent;
     const ob=document.getElementById('overallBar');if(ob)ob.style.width=pct+'%';
+    if(typeof syncWalkers==='function')syncWalkers();
+    const pt2=document.getElementById('progressText2');if(pt2)pt2.textContent=pt.textContent;
   }
   window.addEventListener('load',sync);sync();setInterval(sync,1500);
 })();
