@@ -177,25 +177,6 @@ nav.scrolled{background:rgba(27,67,50,.96)}
   border-color:var(--bright);
   transform:translateY(-3px);
 }
-/* 荧光路径线：与滑行轨迹一致，发光 + 渐隐渐显呼吸 */
-.hero-neon{
-  position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible;
-}
-.hero-neon path{
-  fill:none;stroke-linecap:round;stroke-linejoin:round;
-  vector-effect:non-scaling-stroke;
-  stroke-dasharray:0 99999; /* 默认隐藏，随滑板前移逐段显现 */
-}
-.hero-neon .neon-glow{
-  stroke:rgba(82,255,170,.55);stroke-width:8;
-  filter:blur(6px);
-}
-.hero-neon .neon-core{
-  stroke:rgba(120,255,190,.95);stroke-width:2.4;
-  filter:drop-shadow(0 0 7px rgba(82,255,170,.95));
-  animation:neonBreath 2.6s ease-in-out infinite;
-}
-@keyframes neonBreath{0%,100%{opacity:.55}50%{opacity:1}}
 /* 滑板角色沿红线路径滑行，最后停在路径尾端 */
 .hero-skater{
   position:absolute;left:0;top:0;z-index:3;
@@ -343,7 +324,7 @@ section{position:relative;z-index:2;padding:7rem 2rem}
   border:1px solid rgba(82,183,136,.2);
   border-radius:20px;padding:2rem 2.5rem;
   margin-bottom:4rem;
-  position:relative;overflow:hidden;
+  position:relative;overflow:visible;
 }
 .fog-tracker::before{
   content:'灰雾侵蚀中...';
@@ -358,7 +339,7 @@ section{position:relative;z-index:2;padding:7rem 2rem}
 }
 .fog-bar-wrap{
   background:rgba(255,255,255,.06);border-radius:8px;
-  height:14px;overflow:hidden;position:relative;
+  height:14px;overflow:visible;position:relative;
 }
 .fog-bar{
   height:100%;width:0%;
@@ -376,7 +357,7 @@ section{position:relative;z-index:2;padding:7rem 2rem}
 @keyframes shimmer{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
 /* 进度条上行走的缩小人偶（跟随 fogBar 宽度） */
 .fog-walker{
-  position:absolute;left:0;bottom:calc(100% - 2px);
+  position:absolute;left:0;bottom:calc(100% - 4px);
   width:42px;height:42px;transform:translateX(-50%);
   pointer-events:none;z-index:4;
   transition:left 1.2s cubic-bezier(.22,1,.36,1);
@@ -1641,10 +1622,6 @@ section[id]{scroll-margin-top:76px}
       <button class="btn-outline" id="uploadHeroBtn" type="button">📤 上传我的题目</button>
     </div>
   </div>
-  <svg class="hero-neon" id="heroNeon" preserveAspectRatio="none" aria-hidden="true">
-    <path class="neon-glow" id="neonGlow"></path>
-    <path class="neon-core" id="neonCore"></path>
-  </svg>
   <div class="hero-skater" id="heroS" title="点我重新滑一次" aria-label="滑板角色沿路径滑行">
     <video id="skateVideo" autoplay loop muted playsinline preload="auto">
       <source src="assets/skate-loop-alpha.webm" type="video/webm">
@@ -3199,48 +3176,6 @@ window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');
     const cr=(a,b,c,d)=>0.5*((2*b)+(-a+c)*f+(2*a-5*b+4*c-d)*f*f+(-a+3*b-3*c+d)*f*f*f);
     return [cr(p0[0],p1[0],p2[0],p3[0]),cr(p0[1],p1[1],p2[1],p3[1])];
   }
-  /* 用同一组坐标生成荧光线条路径；按累计弧长精确定位光迹头 */
-  const neon=document.getElementById('heroNeon');
-  let totalLen=0, arc=[], SAMP=160;
-  /* 与 place() 完全一致的角色坐标（含右侧 clamp），确保光迹不跑到角色前面 */
-  function screenPoint(t){
-    const w=hero.clientWidth,h=hero.clientHeight;
-    const [px,py]=pointAt(Math.max(0,Math.min(1,t)));
-    return [Math.min(px*w, w-skater.offsetWidth-6), py*h];
-  }
-  function drawNeon(){
-    if(!neon)return;
-    const w=hero.clientWidth,h=hero.clientHeight;
-    neon.setAttribute('viewBox',`0 0 ${w} ${h}`);
-    let d='';arc=[0];
-    for(let s=0;s<=SAMP;s++){
-      const [x,y]=screenPoint(s/SAMP);
-      d+=(s===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)+' ';
-      if(s>0){const [px,py]=screenPoint((s-1)/SAMP);arc[s]=arc[s-1]+Math.hypot(x-px,y-py)}
-    }
-    totalLen=arc[SAMP];
-    const glow=document.getElementById('neonGlow'),core=document.getElementById('neonCore');
-    if(glow)glow.setAttribute('d',d);
-    if(core)core.setAttribute('d',d);
-  }
-  /* 光迹头严格 = 角色当前位置（按弧长），只露身后一段；t=0 时完全隐藏 */
-  function trail(t){
-    const glow=document.getElementById('neonGlow'),core=document.getElementById('neonCore');
-    if(!glow||!core||!totalLen)return;
-    const f=Math.max(0,Math.min(1,t))*SAMP, i=Math.min(Math.floor(f),SAMP-1), frac=f-i;
-    const head=arc[i]+(arc[i+1]-arc[i])*frac;   /* 角色所在弧长 */
-    if(head<=0.5){
-      [glow,core].forEach(el=>{el.style.strokeDasharray='0 99999';el.style.strokeDashoffset='0'});
-      return;
-    }
-    const len=Math.min(totalLen*0.30, 360);     /* 身后光迹长度 */
-    const tail=Math.max(0,head-len);
-    [glow,core].forEach(el=>{
-      el.style.strokeDasharray=`${(head-tail).toFixed(1)} 99999`;
-      el.style.strokeDashoffset=String(-tail.toFixed(1));
-    });
-  }
-  drawNeon();trail(0);
   let raf=0,startT=0,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DUR=11000;
   function place(t){
@@ -3251,7 +3186,6 @@ window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');
     const x=Math.min(px*w, w-sw-6);
     skater.style.left=x+'px';
     skater.style.top=(py*h - skater.offsetHeight/2)+'px';
-    trail(t);
   }
   function frame(ts){
     if(!startT)startT=ts;
@@ -3262,7 +3196,7 @@ window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');
     else place(1); /* 停在红线尾端 */
   }
   function play(){cancelAnimationFrame(raf);startT=0;place(0);raf=requestAnimationFrame(frame)}
-  function onResize(){drawNeon();place(reduced?1:(startT?Math.min(1,(performance.now()-startT)/DUR):0))}
+  function onResize(){place(reduced?1:(startT?Math.min(1,(performance.now()-startT)/DUR):0))}
   if(reduced)place(1); else requestAnimationFrame(()=>setTimeout(play,600));
   window.addEventListener('resize',onResize,{passive:true});
   skater.addEventListener('click',()=>{const v=document.getElementById('skateVideo');if(v&&v.paused)v.play().catch(()=>{});play()});
