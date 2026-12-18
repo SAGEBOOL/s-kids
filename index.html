@@ -741,6 +741,65 @@ section{position:relative;z-index:2;padding:7rem 2rem}
   border:1px solid rgba(82,183,136,.2);
 }
 
+/* ── Journey map：严格按参考图排版 ── */
+.journey-head{text-align:center;margin-bottom:2.2rem}
+.journey-eyebrow{
+  display:inline-block;padding:.3rem 1.05rem;border-radius:20px;
+  border:1px solid rgba(82,183,136,.42);background:rgba(82,183,136,.05);
+  color:#8fd0ae;font-size:.68rem;font-weight:600;
+  letter-spacing:.16em;margin-bottom:1.15rem;
+}
+.journey-head .section-title{font-size:2.55rem}
+.journey-head .section-desc{margin:0 auto;font-size:.83rem;letter-spacing:.04em}
+.journey-map{position:relative;max-width:900px;margin:0 auto}
+/* 中央渐变轴线：独立于卡片，两端渐隐 */
+.journey-map::before{
+  content:"";position:absolute;left:50%;top:10%;bottom:10%;width:1px;
+  transform:translateX(-50%);z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(45,106,79,0),#2d6a4f 25%,#e8a33d 75%,rgba(232,163,61,0));
+}
+/* 极淡背景星点 */
+.journey-map::after{
+  content:"";position:absolute;inset:-1.5rem -2.5rem;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.14) 1px,transparent 1.2px),
+    radial-gradient(circle,rgba(82,183,136,.12) 1px,transparent 1.2px);
+  background-size:140px 140px,210px 210px;
+  background-position:30px 40px,100px 120px;
+}
+.journey-step{position:relative;width:calc(50% - 2.5rem);margin-bottom:1.2rem;cursor:pointer;z-index:2;outline:none}
+.journey-step.left{margin-right:auto}
+.journey-step.right{margin-left:auto}
+/* 编号圆：左列卡片左上角 / 右列卡片右上角，压在卡片上边缘 */
+.step-num{
+  position:absolute;top:-9px;width:28px;height:28px;border-radius:50%;
+  background:#2d6a4f;color:#fff;font-size:.72rem;font-weight:700;
+  display:grid;place-items:center;z-index:3;
+}
+.journey-step.left .step-num{left:16px}
+.journey-step.right .step-num{right:16px}
+.step-card{
+  position:relative;min-height:96px;border-radius:12px;
+  padding:1.05rem 1.35rem;background:rgba(27,67,50,.42);
+  border:1px solid rgba(82,183,136,.08);
+  transition:background .3s,border-color .3s,transform .3s;
+}
+.journey-step.right .step-card{text-align:right}
+.journey-step:hover .step-card,.journey-step:focus-visible .step-card{
+  background:rgba(27,67,50,.62);border-color:rgba(82,183,136,.32);transform:translateY(-2px);
+}
+.step-phase{color:#e8a33d;font-size:.68rem;font-weight:700;letter-spacing:.12em;margin-bottom:.4rem}
+.step-title{color:#fff;font-size:1rem;font-weight:800;margin:0 0 .4rem;line-height:1.3}
+.step-desc{color:#9bb5a8;font-size:.78rem;line-height:1.6;margin:0}
+@media(max-width:760px){
+  .journey-map{padding-left:2.2rem}
+  .journey-map::before{left:14px;top:5%;bottom:5%}
+  .journey-map::after{inset:-1rem -1rem -1rem 0}
+  .journey-step,.journey-step.left,.journey-step.right{width:100%;margin-left:0;margin-right:auto}
+  .journey-step.left .step-num,.journey-step.right .step-num{left:14px;right:auto}
+  .journey-step.right .step-card{text-align:left}
+}
+
 /* ─────────────────────────────────────────────
    TIMELINE OPERATIONS
 ──────────────────────────────────────────────*/
@@ -1560,10 +1619,10 @@ section[id]{scroll-margin-top:76px}
 <!-- CURRICULUM 知识体系 -->
 <section id="curriculum">
   <div class="section-inner">
-    <div class="reveal">
-      <div class="section-tag">Knowledge System</div>
+    <div class="journey-head reveal">
+      <div class="journey-eyebrow">KNOWLEDGE JOURNEY</div>
       <h2 class="section-title">六大科普<em>知识体系</em></h2>
-      <p class="section-desc">每座岛分 5 个梯次，难度递进、题目不重复。切换标签查看各岛的知识地图。</p>
+      <p class="section-desc">每座岛分 5 个梯次，难度递进、题目不重复——像一场英雄旅程，一步步解锁科学世界。</p>
     </div>
     <div class="levels-tabs reveal" id="knowTabs"></div>
     <div id="knowContents"></div>
@@ -2262,11 +2321,11 @@ document.querySelectorAll(".wonder-card").forEach(card=>{
 });
 
 let currentIsland=null;
-function openIsland(k){
+function openIsland(k,idxOverride){
   currentIsland=k;
   const v=ISLANDS[k];
   const doneRounds=state.round[k]||0;
-  const idx=Math.min(doneRounds,TOTAL_ROUNDS-1);   // 已全通关则停在最后一梯次可重玩
+  const idx=(typeof idxOverride==='number'&&idxOverride>=0&&idxOverride<TOTAL_ROUNDS)?idxOverride:Math.min(doneRounds,TOTAL_ROUNDS-1);   // 已全通关则停在最后一梯次可重玩
   const round=v.rounds[idx];
   const isReplay=doneRounds>=TOTAL_ROUNDS;
   document.getElementById("playHead").innerHTML=`<h2>${v.name} · 游乐场</h2><p>${v.desc}</p>`;
@@ -2967,19 +3026,28 @@ legalOverlay.addEventListener("click",e=>{if(e.target===legalOverlay)closeLegal(
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&legalOverlay.classList.contains("is-open"))closeLegal()});
 
 
-/* ===== 融合桥接：知识体系表格（用 index 六岛题库数据渲染 proposal 栏目） ===== */
+/* ===== 融合桥接：英雄旅程式知识地图（严格对齐参考图排版） ===== */
 (function(){
   const tabs=document.getElementById('knowTabs'), contents=document.getElementById('knowContents');
   if(!tabs||!contents||typeof ISLANDS==='undefined')return;
   const keys=Object.keys(ISLANDS);
-  tabs.innerHTML=keys.map((k,i)=>`<button class="level-tab ${i===0?'active':''}" data-k="${k}">${ISLANDS[k].icon} ${ISLANDS[k].name}</button>`).join('');
+  const PHASES=['初识世界','踏上征途','挑战升级','勇闯难关','满载归来'];
+  const QUOTES=['“我只是一个普通的孩子……”','“有人需要我，我准备好了！”','“原来科学这么好玩！”','“再难也要闯过去。”','“我就是小小科学家！”'];
+  tabs.innerHTML=keys.map((k,i)=>`<button class="level-tab ${i===0?'active':''}" data-k="${k}" title="${ISLANDS[k].desc}">${ISLANDS[k].icon} ${ISLANDS[k].name}</button>`).join('');
   contents.innerHTML=keys.map((k,i)=>{
     const v=ISLANDS[k];
-    const rows=v.rounds.map((r,j)=>{
-      const kn=(r.know||[]).map(x=>String(x[1]||'').replace(/<[^>]+>/g,'')).slice(0,3).join(' · ');
-      return `<tr><td>第 ${j+1} 梯</td><td>${r.level||''}</td><td>${kn}</td><td><span class="pill">${v.name}</span></td></tr>`;
+    const steps=v.rounds.map((r,j)=>{
+      const kn=(r.know||[]).map(x=>String(x[1]||'').replace(/<[^>]+>/g,'').replace(/[。；;]\s*$/,'')).slice(0,3).join('；');
+      return `<article class="journey-step ${j%2===0?'left':'right'}" data-k="${k}" data-i="${j}" tabindex="0" role="button" aria-label="进入${v.name}第${j+1}梯次">
+        <div class="step-num">${j+1}</div>
+        <div class="step-card">
+          <div class="step-phase">Phase ${j+1} · ${r.level||''}</div>
+          <h4 class="step-title">${PHASES[j]||r.level||''}</h4>
+          <p class="step-desc">${kn}——${QUOTES[j]||''}</p>
+        </div>
+      </article>`;
     }).join('');
-    return `<div class="level-content ${i===0?'active':''}" id="kn-${k}"><div class="level-header"><div class="level-badge" style="background:rgba(82,183,136,.2);color:var(--bright);border:1px solid rgba(82,183,136,.3)">${v.badge} ${typeof BADGE_NAMES!=='undefined'?BADGE_NAMES[k]:''}</div><div><div class="level-title">${v.name} · 5 梯次</div><div class="level-sub">${v.desc}</div></div></div><table class="curriculum-table"><thead><tr><th>梯次</th><th>难度</th><th>知识点</th><th>标签</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="level-content ${i===0?'active':''}" id="kn-${k}"><div class="journey-map">${steps}</div></div>`;
   }).join('');
   tabs.querySelectorAll('.level-tab').forEach(b=>b.addEventListener('click',()=>{
     tabs.querySelectorAll('.level-tab').forEach(x=>x.classList.remove('active'));
@@ -2987,6 +3055,17 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&legalOverlay.classL
     contents.querySelectorAll('.level-content').forEach(c=>c.classList.remove('active'));
     const el=document.getElementById('kn-'+b.dataset.k);if(el)el.classList.add('active');
   }));
+  /* 点卡片直达对应梯次，不改原有闯关进度 */
+  contents.querySelectorAll('.journey-step').forEach(el=>{
+    const go=()=>{
+      if(typeof openIsland!=='function')return;
+      openIsland(el.dataset.k,+el.dataset.i);
+      const pg=document.getElementById('playground');
+      if(pg)pg.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    el.addEventListener('click',go);
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
 })();
 
 /* ===== 进度同步：about 雾气条 / 徽章区百分比 ===== */
