@@ -1324,6 +1324,7 @@ body.note-on nav{top:32px}
 @media(max-width:640px){
   .nav-links{display:none}
   .nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.8rem;padding:1rem 1.5rem;background:rgba(13,32,24,.97);border-bottom:1px solid rgba(82,183,136,.25)}
+  .nav-links.is-open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.8rem;padding:1rem 1.5rem;background:rgba(13,32,24,.98);border-bottom:1px solid rgba(82,183,136,.25);z-index:1001}
   .hero-title{font-size:clamp(2.6rem,11vw,4rem)}
   .quiz-zone{padding:1.2rem}
   .quiz-q{font-size:1.1rem}
@@ -2052,7 +2053,8 @@ function closeUp(){upOverlay.classList.remove("is-open");upOverlay.setAttribute(
 ["uploadNavBtn","uploadHeroBtn","uploadMobileBtn","earnStarCard"].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener("click",e=>{
   e.preventDefault();
   const mp=document.getElementById("mobilePanel"),mt=document.getElementById("menuToggle");
-  if(mp)mp.classList.remove("is-open");if(mt)mt.setAttribute("aria-expanded","false");
+  if(mp)mp.classList.remove("is-open","open");if(mt)mt.setAttribute("aria-expanded","false");
+  const nb=document.getElementById("navbar");if(nb)nb.classList.remove("open");
   openUp();
 })});
 const fgBtn=document.getElementById("freeGameBtn");
@@ -2729,8 +2731,18 @@ function bigConfetti(){
 document.documentElement.classList.add("js-ready");
 const mt=document.getElementById("menuToggle"),mp=document.getElementById("mobilePanel");
 if(mt&&mp){
-  const closeMenu=()=>{mp.classList.remove("is-open");mt.setAttribute("aria-expanded","false")};
-  mt.addEventListener("click",()=>{const open=mp.classList.toggle("is-open");mt.setAttribute("aria-expanded",String(open))});
+  const navbar=document.getElementById("navbar");
+  const setMenu=open=>{
+    mp.classList.toggle("is-open",open);
+    mp.classList.toggle("open",open);
+    if(navbar)navbar.classList.toggle("open",open);
+    mt.setAttribute("aria-expanded",String(open));
+  };
+  const closeMenu=()=>setMenu(false);
+  mt.addEventListener("click",e=>{
+    e.stopPropagation();
+    setMenu(!mp.classList.contains("is-open"));
+  });
   mp.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
   document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
   document.addEventListener("click",e=>{if(mp.classList.contains("is-open")&&!mp.contains(e.target)&&!mt.contains(e.target))closeMenu()});
@@ -3093,13 +3105,7 @@ window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');
   }else els.forEach(el=>el.classList.add('visible'));
 })();
 
-/* ===== 移动菜单兼容 proposal .nav-links.is-open / .open ===== */
-(function(){
-  const t=document.getElementById('menuToggle'),links=document.getElementById('mobilePanel');
-  if(!t||!links)return;
-  t.addEventListener('click',()=>{const open=links.classList.toggle('is-open');links.classList.toggle('open',open);t.setAttribute('aria-expanded',String(open))});
-  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('is-open');links.classList.remove('open');t.setAttribute('aria-expanded','false')}));
-})();
+/* 移动菜单逻辑已统一至主脚本：menuToggle 仅绑定一次，避免重复 toggle 相互抵消 */
 
 </script>
 <script>
