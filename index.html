@@ -190,13 +190,11 @@ nav.scrolled{background:rgba(27,67,50,.96)}
   filter:blur(6px);
 }
 .hero-neon .neon-core{
-  stroke:rgba(120,255,190,.9);stroke-width:2.2;
-  filter:drop-shadow(0 0 6px rgba(82,255,170,.9));
-  stroke-dasharray:6 10;
-  animation:neonFlow 1.4s linear infinite,neonBreath 3.2s ease-in-out infinite;
+  stroke:rgba(120,255,190,.95);stroke-width:2.4;
+  filter:drop-shadow(0 0 7px rgba(82,255,170,.95));
+  animation:neonBreath 2.6s ease-in-out infinite;
 }
-@keyframes neonFlow{to{stroke-dashoffset:-32}}
-@keyframes neonBreath{0%,100%{opacity:.25}50%{opacity:.9}}
+@keyframes neonBreath{0%,100%{opacity:.55}50%{opacity:1}}
 /* 滑板角色沿红线路径滑行，最后停在路径尾端 */
 .hero-skater{
   position:absolute;left:0;top:0;z-index:3;
@@ -3202,6 +3200,7 @@ window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');
   }
   /* 用同一组坐标生成荧光线条路径 */
   const neon=document.getElementById('heroNeon');
+  let totalLen=0;
   function drawNeon(){
     if(!neon)return;
     const w=hero.clientWidth,h=hero.clientHeight;
@@ -3214,8 +3213,21 @@ window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');
     const glow=document.getElementById('neonGlow'),core=document.getElementById('neonCore');
     if(glow)glow.setAttribute('d',d);
     if(core)core.setAttribute('d',d);
+    if(glow&&glow.getTotalLength)totalLen=glow.getTotalLength();
   }
-  drawNeon();
+  /* 只显示滑板身后一段光迹：dash 窗口随进度前移 */
+  function trail(t){
+    const glow=document.getElementById('neonGlow'),core=document.getElementById('neonCore');
+    if(!glow||!core||!totalLen)return;
+    const head=totalLen*t;                      /* 光迹头 = 滑板当前位置 */
+    const len=Math.min(totalLen*0.34, 420);     /* 尾迹长度 */
+    const tail=Math.max(0,head-len);
+    [glow,core].forEach(el=>{
+      el.style.strokeDasharray=`${Math.max(0.1,head-tail)} ${totalLen+10}`;
+      el.style.strokeDashoffset=String(-tail);
+    });
+  }
+  drawNeon();trail(0);
   let raf=0,startT=0,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DUR=11000;
   function place(t){
@@ -3226,6 +3238,7 @@ window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');
     const x=Math.min(px*w, w-sw-6);
     skater.style.left=x+'px';
     skater.style.top=(py*h - skater.offsetHeight/2)+'px';
+    trail(t);
   }
   function frame(ts){
     if(!startT)startT=ts;
