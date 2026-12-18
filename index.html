@@ -1660,7 +1660,7 @@ section[id]{scroll-margin-top:76px}
     <div class="reveal-left">
       <div class="section-tag">About the Project</div>
       <h2 class="section-title">探险即学习<br><em>知识即宝藏</em></h2>
-      <p class="section-desc">面向 6–14 岁儿童（3–6 年级），把地理、科学、天文、物理、自然、国学变成一场探险。每座岛 5 个梯次、逐题进阶，收集星星与徽章，成为小小科学家。</p>
+      <p class="section-desc">面向 6–14 岁儿童（3–6 年级），把地理、科学、天文、物理、自然、国学变成一场探险。每座岛 6 个梯次、逐题进阶，收集星星与徽章，成为小小科学家。</p>
       <a href="#islands" class="btn-primary">🌍 认识六座岛</a>
     </div>
     <div class="reveal-right">
@@ -1684,7 +1684,7 @@ section[id]{scroll-margin-top:76px}
     <div class="reveal" style="text-align:center;margin-bottom:3.5rem">
       <div class="section-tag">Six Islands</div>
       <h2 class="section-title">六座<em>主题岛</em></h2>
-      <p class="section-desc" style="margin:0 auto">每座岛对应一个学科，内置 5 个梯次、逐题进阶。点击卡片翻到背面查看知识点，点击卡片进入答题闯关。</p>
+      <p class="section-desc" style="margin:0 auto">每座岛对应一个学科，内置 6 个梯次、逐题进阶。点击卡片翻到背面查看知识点，点击卡片进入答题闯关。</p>
     </div>
     <div class="island-grid" id="islandGrid"></div>
   </div>
@@ -1696,7 +1696,7 @@ section[id]{scroll-margin-top:76px}
     <div class="journey-head reveal">
       <div class="journey-eyebrow">KNOWLEDGE JOURNEY</div>
       <h2 class="section-title">六大科普<em>知识体系</em></h2>
-      <p class="section-desc">每座岛分 5 个梯次，难度递进、题目不重复——像一场英雄旅程，一步步解锁科学世界。</p>
+      <p class="section-desc">每座岛分 6 个梯次，难度递进、题目不重复——像一场英雄旅程，一步步解锁科学世界。</p>
     </div>
     <div class="levels-tabs reveal" id="knowTabs"></div>
     <div id="knowContents"></div>
@@ -1882,7 +1882,7 @@ function rfToast(msg){
   if(rfToastTimer)clearTimeout(rfToastTimer);
   rfToastTimer=setTimeout(()=>el.classList.remove("show"),2400);
 }
-/* ===== 题库：每岛 5 个梯次，不重复、难度递进 ===== */
+/* ===== 题库：每岛 6 个梯次，不重复、难度递进 ===== */
 const ISLANDS = {
   geo:{name:"地理岛",icon:"🌍",thumb:"thumb--blue",desc:"认识七大洲、四大洋，环游我们的地球。",badge:"🧭",rounds:[
     {level:"入门",know:[["🗺️","地球上有<b>七大洲</b>，最大的是亚洲。"],["🌊","地球上有<b>四大洋</b>，太平洋最大最深。"],["🧭","赤道把地球分成南、北两个半球。"],["🏔️","世界最高峰珠穆朗玛峰位于中国和尼泊尔边界。"]],
@@ -1919,7 +1919,14 @@ const ISLANDS = {
        {q:"世界上最大的岛屿是？",opts:["格陵兰岛","台湾岛","海南岛","马达加斯加岛"],a:0,tip:"它位于北美洲东北部。"},
        {q:"中国最大的盆地是？",opts:["塔里木盆地","四川盆地","准噶尔盆地","柴达木盆地"],a:0,tip:"它位于新疆南部。"},
        {q:"世界上人口最多的大洲是？",opts:["亚洲","非洲","欧洲","北美洲"],a:0,tip:"亚洲人口约占世界的六成。"},
-       {q:"世界上面积最大的国家是？",opts:["俄罗斯","加拿大","中国","美国"],a:0,tip:"俄罗斯横跨欧亚两大洲。"}]}}
+       {q:"世界上面积最大的国家是？",opts:["俄罗斯","加拿大","中国","美国"],a:0,tip:"俄罗斯横跨欧亚两大洲。"}]}},
+    {level:"传奇",know:[["🌋","<b>环太平洋</b>火山地震带被称为「火环」。"],["🕳️","<b>马里亚纳海沟</b>是海洋最深处。"],["🌐","<b>国际日期变更线</b>大致沿 180° 经线。"],["🧂","死海是陆地最低点，湖水含盐量极高。"]],
+     game:{type:"quiz",title:"环球寻宝 · 第六梯次",qs:[
+       {q:"世界上最深的海沟是？",opts:["马里亚纳海沟","波多黎各海沟","汤加海沟","日本海沟"],a:0,tip:"它位于太平洋西部，最深处超过一万米。"},
+       {q:"陆地表面的最低点是？",opts:["死海","里海","吐鲁番盆地","贝加尔湖"],a:0,tip:"死海湖面低于海平面四百多米，含盐量极高。"},
+       {q:"国际日期变更线大致沿哪条经线？",opts:["180° 经线","0° 经线","赤道","北回归线"],a:0,tip:"跨过这条线，日期要加一天或减一天。"},
+       {q:"被称为「火环」、火山地震最频繁的是？",opts:["环太平洋地带","地中海沿岸","大西洋中脊","东非大裂谷"],a:0,tip:"全球大部分火山与地震集中在环太平洋一带。"},
+       {q:"世界上面积最大的淡水湖是？",opts:["苏必利尔湖","贝加尔湖","维多利亚湖","里海"],a:0,tip:"里海是最大的湖泊但属咸水；贝加尔湖是最深的淡水湖。"}]}}
   ]},
   sci:{name:"科学岛",icon:"🔬",thumb:"thumb--green",desc:"物质的三种状态，水的神奇变化。",badge:"⚗️",rounds:[
     {level:"入门",know:[["🧊","物质有<b>固态、液态、气态</b>三种常见状态。"],["💧","水遇冷结冰，遇热变成水蒸气。"],["🪨","固体有固定形状和体积。"]],
@@ -1931,7 +1938,9 @@ const ISLANDS = {
     {level:"困难",know:[["🌡️","<b>水银</b>是常温下唯一的液态金属。"],["🕯️","蜡烛常温下是固态。"],["🔥","煤气、天然气都是气态燃料。"]],
      game:{type:"sort",title:"物质魔法 · 第四梯次",hint:"小心：水银是液体金属！",items:[["蜡烛","🕯️","solid"],["冰块","🧊","solid"],["水银","🌡️","liquid"],["酒精","🍶","liquid"],["天然气","🔥","gas"],["煤气","♨️","gas"]],zones:[["solid","固态","有固定形状"],["liquid","液态","会流动"],["gas","气态","看不见"]]}},
     {level:"大师",know:[["💎","钻石是天然最硬的<b>固态</b>物质。"],["🧂","食盐颗粒是固态，溶于水后会「消失」。"],["⛽","汽油、天然气都是常见燃料。"]],
-     game:{type:"sort",title:"物质魔法 · 第五梯次",hint:"最后一关，把六种物质都分对。",items:[["钻石","💎","solid"],["食盐","🧂","solid"],["汽油","⛽","liquid"],["食醋","🍶","liquid"],["氢气","🎈","gas"],["水蒸气","💨","gas"]],zones:[["solid","固态","有固定形状"],["liquid","液态","会流动"],["gas","气态","看不见"]]}}
+     game:{type:"sort",title:"物质魔法 · 第五梯次",hint:"把六种物质都分对。",items:[["钻石","💎","solid"],["食盐","🧂","solid"],["汽油","⛽","liquid"],["食醋","🍶","liquid"],["氢气","🎈","gas"],["水蒸气","💨","gas"]],zones:[["solid","固态","有固定形状"],["liquid","液态","会流动"],["gas","气态","看不见"]]}},
+    {level:"传奇",know:[["❄️","<b>干冰</b>是固态二氧化碳，会直接变成气体。"],["🫠","固态变液态叫<b>熔化</b>，反过来叫凝固。"],["💨","气态变液态叫<b>液化</b>，反过来叫汽化。"],["🔮","物质的状态会随温度改变，但物质本身没变。"]],
+     game:{type:"sort",title:"物质魔法 · 第六梯次",hint:"传奇一关：最容易搞混的六种物质，按常温状态分好。",items:[["干冰","❄️","solid"],["橡皮泥","🟢","solid"],["糖浆","🍯","liquid"],["眼药水","💧","liquid"],["氩气","🫧","gas"],["香水蒸气","🌸","gas"]],zones:[["solid","固态","有固定形状"],["liquid","液态","会流动"],["gas","气态","看不见"]]}}
   ]},
   astro:{name:"天文岛",icon:"🪐",thumb:"thumb--lav",desc:"认识太阳系八大行星，探索浩瀚星空。",badge:"🔭",rounds:[
     {level:"入门",know:[["☀️","太阳系有<b>八大行星</b>，都围着太阳转。"],["🌍","地球是唯一已知有生命的行星。"],["🪐","木星最大，土星有漂亮的光环。"]],
@@ -1943,7 +1952,9 @@ const ISLANDS = {
     {level:"困难",know:[["🤗","<b>木星</b>是太阳系最大的行星。"],["💫","土星体积第二，也有光环。"],["🌍","地球比金星略大一点。"]],
      game:{type:"order",title:"行星排排坐 · 第四梯次",hint:"按<b>行星体积由大到小</b>排。",items:[["水星","☿"],["金星","♀"],["地球","🌍"],["火星","♂"],["木星","♃"],["土星","🪐"],["天王星","🌐"],["海王星","🔵"]],answer:["木星","土星","天王星","海王星","地球","金星","火星","水星"]}},
     {level:"大师",know:[["🔬","<b>水星</b>是最小的行星。"],["📉","体积排序要记牢：木土天海地金火水。"],["🏆","能排对全部八颗，你就是星空专家！"]],
-     game:{type:"order",title:"行星排排坐 · 第五梯次",hint:"终极挑战：按<b>行星体积由小到大</b>排。",items:[["水星","☿"],["金星","♀"],["地球","🌍"],["火星","♂"],["木星","♃"],["土星","🪐"],["天王星","🌐"],["海王星","🔵"]],answer:["水星","火星","金星","地球","海王星","天王星","土星","木星"]}}
+     game:{type:"order",title:"行星排排坐 · 第五梯次",hint:"按<b>行星体积由小到大</b>排。",items:[["水星","☿"],["金星","♀"],["地球","🌍"],["火星","♂"],["木星","♃"],["土星","🪐"],["天王星","🌐"],["海王星","🔵"]],answer:["水星","火星","金星","地球","海王星","天王星","土星","木星"]}},
+    {level:"传奇",know:[["🌡️","<b>金星</b>有浓密的二氧化碳大气，是太阳系最热的行星。"],["☿️","水星离太阳最近，却没有大气保温，昼夜温差极大。"],["📉","一般来说，离太阳越远，行星表面越冷。"]],
+     game:{type:"order",title:"行星排排坐 · 第六梯次",hint:"传奇一关：按<b>行星表面平均温度由高到低</b>排（金星比水星还热哦）。",items:[["水星","☿"],["金星","♀"],["地球","🌍"],["火星","♂"],["木星","♃"],["土星","🪐"]],answer:["金星","水星","地球","火星","木星","土星"]}}
   ]},
   phys:{name:"物理岛",icon:"⚡",thumb:"thumb--yellow",desc:"光、声音和重力，发现生活中的物理。",badge:"💡",rounds:[
     {level:"入门",know:[["💡","光沿<b>直线传播</b>，遇到物体会形成影子。"],["🪞","镜子能<b>反射光</b>，让我们看见自己。"],["🔊","声音需要空气等介质才能传播。"]],
@@ -1975,12 +1986,19 @@ const ISLANDS = {
        {q:"蒸发只发生在液体表面。",a:true,tip:"沸腾才在表面和内部同时发生。"},
        {q:"水沸腾时温度会一直升高。",a:false,tip:"沸腾时温度保持在沸点不变。"}]}},
     {level:"大师",know:[["⚡","同种电荷相互<b>排斥</b>。"],["🧭","指南针利用了<b>地磁场</b>。"],["🔗","电流需要闭合回路才能流动。"]],
-     game:{type:"judge",title:"火眼金睛 · 第五梯次",hint:"电与磁的终极判断。",qs:[
+     game:{type:"judge",title:"火眼金睛 · 第五梯次",hint:"电与磁的判断，仔细想清楚。",qs:[
        {q:"同种电荷相互排斥。",a:true,tip:"异种电荷才相互吸引。"},
        {q:"磁铁的同名磁极相互吸引。",a:false,tip:"同名磁极相斥，异名相吸。"},
        {q:"电流需要闭合回路才能持续流动。",a:true,tip:"电路断开就没有电流。"},
        {q:"指南针能指方向，是利用了地磁场。",a:true,tip:"地球本身是个大磁体。"},
-       {q:"金属一般容易导电。",a:true,tip:"金属内部有可以自由移动的电子。"}]}}
+       {q:"金属一般容易导电。",a:true,tip:"金属内部有可以自由移动的电子。"}]}},
+    {level:"传奇",know:[["🌈","白光通过<b>三棱镜</b>能分解成多种色光。"],["🔋","能量不会凭空消失，只会<b>转化</b>形式。"],["⚡","光速约每秒 30 万千米，比声速快得多。"],["💧","彩虹来自阳光在小水滴里的折射与反射。"]],
+     game:{type:"judge",title:"火眼金睛 · 第六梯次",hint:"传奇一关：光与能量的终极判断。",qs:[
+       {q:"白光是由多种色光混合而成的。",a:true,tip:"三棱镜能把白光分解成彩色光带。"},
+       {q:"先看到闪电后听到雷声，是因为光比声音传播得快。",a:true,tip:"光速约 30 万千米每秒，声速约 340 米每秒。"},
+       {q:"能量可以从一种形式转化为另一种形式。",a:true,tip:"电灯把电能转化成光能和热能。"},
+       {q:"彩虹的形成与光的折射、反射无关。",a:false,tip:"阳光在小水滴里折射、反射，才分出七彩。"},
+       {q:"光在真空中不能传播。",a:false,tip:"光不需要介质，所以阳光能穿过太空到达地球。"}]}}
   ]},
   nature:{name:"自然岛",icon:"🌿",thumb:"thumb--coral",desc:"食物链、植物生长和大自然的秘密。",badge:"🦋",rounds:[
     {level:"入门",know:[["🌱","食物链总从<b>植物</b>开始，它们是生产者。"],["🐰","兔子吃草，狐狸吃兔子。"],["🦅","越往后是越强的捕食者。"]],
@@ -1992,7 +2010,9 @@ const ISLANDS = {
     {level:"困难",know:[["🐭","田鼠偷吃庄稼。"],["🦉","猫头鹰是捕捉田鼠的高手。"]],
      game:{type:"chain",title:"食物链连连看 · 第四梯次",hint:"农田里的食物链，五个环节，注意顺序。",items:[["庄稼","🌾"],["蝗虫","🦗"],["青蛙","🐸"],["蛇","🐍"],["猫头鹰","🦉"]],answer:["庄稼","蝗虫","青蛙","蛇","猫头鹰"]}},
     {level:"大师",know:[["🐝","蜜蜂采蜜，也帮花朵传粉。"],["🕷️","青蛙吃蜘蛛，蛇吃青蛙。"],["🦅","食物链顶端的捕食者往往没有天敌。"]],
-     game:{type:"chain",title:"食物链连连看 · 第五梯次",hint:"五个环节，最长的食物链！",items:[["花","🌸"],["蜜蜂","🐝"],["蜘蛛","🕷️"],["青蛙","🐸"],["蛇","🐍"]],answer:["花","蜜蜂","蜘蛛","青蛙","蛇"]}}
+     game:{type:"chain",title:"食物链连连看 · 第五梯次",hint:"五个环节，从花朵开始。",items:[["花","🌸"],["蜜蜂","🐝"],["蜘蛛","🕷️"],["青蛙","🐸"],["蛇","🐍"]],answer:["花","蜜蜂","蜘蛛","青蛙","蛇"]}},
+    {level:"传奇",know:[["🔗","食物链越长，顶端捕食者越依赖下面的每一环。"],["🐋","<b>虎鲸</b>是海洋里的顶级捕食者。"],["⚖️","某一环节消失，整条食物链都会受影响。"]],
+     game:{type:"chain",title:"食物链连连看 · 第六梯次",hint:"传奇一关：六个环节的超长海洋食物链，从最小的开始。",items:[["浮游植物","🌿"],["浮游动物","🦐"],["小虾","🦞"],["小鱼","🐟"],["海豹","🦭"],["虎鲸","🐋"]],answer:["浮游植物","浮游动物","小虾","小鱼","海豹","虎鲸"]}}
   ]},
   guoxue:{name:"国学岛",icon:"📜",thumb:"thumb--scroll",desc:"走进国学、历史与传说，认识中华传统文化。",badge:"🏮",rounds:[
     {level:"入门",know:[["📖","<b>《三字经》</b>是古代小朋友的启蒙读物。"],["🏮","<b>春节</b>是中国最重要的传统节日。"],["🐉","我们是<b>龙的传人</b>，龙是中华民族的图腾。"]],
@@ -2029,10 +2049,17 @@ const ISLANDS = {
        {q:"元宵节人们常吃什么？",opts:["汤圆","粽子","月饼","饺子"],a:0,tip:"元宵节吃汤圆（元宵），寓意团圆。"},
        {q:"「文房四宝」不包括哪样？",opts:["棋盘","笔","墨","纸"],a:0,tip:"文房四宝是笔、墨、纸、砚。"},
        {q:"《弟子规》教导孩子要？",opts:["孝顺父母、尊敬长辈","练武习兵","经商致富","游山玩水"],a:0,tip:"《弟子规》讲孝悌、谨信、爱众等做人道理。"},
-       {q:"十二生肖中排在第一的是？",opts:["鼠","牛","虎","兔"],a:0,tip:"十二生肖以鼠为首，接着是牛、虎、兔。"}]}}
+       {q:"十二生肖中排在第一的是？",opts:["鼠","牛","虎","兔"],a:0,tip:"十二生肖以鼠为首，接着是牛、虎、兔。"}]}},
+    {level:"传奇",know:[["📜","<b>《诗经》</b>是中国最早的诗歌总集。"],["🎼","宫、商、角、徵、羽是古代<b>五声音阶</b>。"],["🌾","<b>二十四节气</b>被列入世界非物质文化遗产。"],["🖌️","王羲之被后人尊为「书圣」。"]],
+     game:{type:"quiz",title:"诗礼华章 · 第六梯次",qs:[
+       {q:"中国最早的诗歌总集是？",opts:["《诗经》","《楚辞》","《唐诗三百首》","《乐府诗集》"],a:0,tip:"《诗经》收录了西周至春秋的诗歌。"},
+       {q:"古代「宫商角徵羽」共有几个音？",opts:["五个","四个","六个","七个"],a:0,tip:"这就是中国传统音乐的五声音阶。"},
+       {q:"「清明时节雨纷纷」出自哪位诗人的《清明》？",opts:["杜牧","李白","杜甫","白居易"],a:0,tip:"杜牧是晚唐诗人，这首《清明》家喻户晓。"},
+       {q:"二十四节气中，北半球白昼最长的是？",opts:["夏至","冬至","春分","秋分"],a:0,tip:"夏至这天太阳直射北回归线，白昼最长。"},
+       {q:"被后人尊为「书圣」的书法家是？",opts:["王羲之","颜真卿","柳公权","欧阳询"],a:0,tip:"王羲之的《兰亭序》被誉为天下第一行书。"}]}}
   ]}
 };
-const TOTAL_ROUNDS=5;
+const TOTAL_ROUNDS=6;
 const BADGE_NAMES={geo:"环球探险家",sci:"物质小魔法师",astro:"星空观察员",phys:"物理小侦探",nature:"自然观察家",guoxue:"国学小达人"};
 
 const KEY="wonder-science-kids-v2";
@@ -2063,7 +2090,7 @@ function renderStats(){
     const k=el.dataset.key, r=state.round[k]||0;
     const complete=r>=TOTAL_ROUNDS;
     el.dataset.done=state.done[k]?"1":"0";
-    el.querySelector(".island-state").textContent=complete?"✓ 五梯次全通关":(r>0?`第 ${r+1} 梯次 · 继续挑战`:"开始挑战 →");
+    el.querySelector(".island-state").textContent=complete?`✓ ${TOTAL_ROUNDS} 梯次全通关`:(r>0?`第 ${r+1} 梯次 · 继续挑战`:"开始挑战 →");
   });
   document.querySelectorAll(".badge-card").forEach(el=>{
     const r=state.round[el.dataset.key]||0;
@@ -2597,10 +2624,10 @@ function completeRound(k,theGame){
   const medal=ISLANDS[k].badge;
   let msg;
   if(allDone){
-    msg=`<div class="medal">${medal}</div><h4>五梯次全部通关！</h4>
+    msg=`<div class="medal">${medal}</div><h4>${TOTAL_ROUNDS} 梯次全部通关！</h4>
       <p>你已解锁「${BADGE_NAMES[k]}」徽章，成为这座岛的小专家！</p>
       <button class="summary-btn" id="summaryBtn">📋 生成知识解答汇总表</button>
-      <button class="again-btn" id="againBtn">🔁 重玩第五梯次</button>`;
+      <button class="again-btn" id="againBtn">🔁 重玩第六梯次</button>`;
   }else{
     msg=`<div class="medal">${medal}</div><h4>梯次通关成功！</h4>
       <p>已完成 ${nowDone} / ${TOTAL_ROUNDS} 梯次，下一梯次更难一点哦。</p>
@@ -2615,7 +2642,7 @@ function completeRound(k,theGame){
 }
 
 /* ===== 知识解答汇总表：打印 / 导出 PDF ===== */
-const LEVELS=["入门","进阶","挑战","困难","大师"];
+const LEVELS=["入门","进阶","挑战","困难","大师","传奇"];
 function stripHTML(s){const d=document.createElement("div");d.innerHTML=s||"";return d.textContent||"";}
 function summaryRows(k){
   return ISLANDS[k].rounds.map((round,ri)=>{
@@ -2676,7 +2703,7 @@ function openSummary(k){
   <div class="paper">
     <div class="hd">
       <div><h1>${island.name} · 知识解答汇总表</h1>
-        <div class="badge">${stripHTML(island.badge)} 已解锁 · 五梯次全通关</div></div>
+        <div class="badge">${stripHTML(island.badge)} 已解锁 · ${TOTAL_ROUNDS} 梯次全通关</div></div>
       <div class="meta">生成日期：${today}<br>共 ${rounds.length} 个梯次 · ${totalQ} 道题<br>适用：6–14 岁 · 3–6 年级</div>
     </div>
     <div class="tools no-print">
@@ -3123,6 +3150,11 @@ document.querySelectorAll(".legal-link").forEach(b=>b.addEventListener("click",e
 document.getElementById("legalClose").addEventListener("click",closeLegal);
 legalOverlay.addEventListener("click",e=>{if(e.target===legalOverlay)closeLegal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&legalOverlay.classList.contains("is-open"))closeLegal()});
+/* 游戏页悬浮条款链接：?legal=xxx 直接打开对应弹窗 */
+(function(){
+  const k=new URLSearchParams(location.search).get('legal');
+  if(k&&LEGAL[k])setTimeout(()=>openLegal(k),350);
+})();
 
 
 /* ===== 融合桥接：英雄旅程式知识地图（严格对齐参考图排版） ===== */
@@ -3130,8 +3162,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&legalOverlay.classL
   const tabs=document.getElementById('knowTabs'), contents=document.getElementById('knowContents');
   if(!tabs||!contents||typeof ISLANDS==='undefined')return;
   const keys=Object.keys(ISLANDS);
-  const PHASES=['初识世界','踏上征途','挑战升级','勇闯难关','满载归来'];
-  const QUOTES=['“我只是一个普通的孩子……”','“有人需要我，我准备好了！”','“原来科学这么好玩！”','“再难也要闯过去。”','“我就是小小科学家！”'];
+  const PHASES=['初识世界','踏上征途','挑战升级','勇闯难关','满载归来','荣耀加冕'];
+  const QUOTES=['“我只是一个普通的孩子……”','“有人需要我，我准备好了！”','“原来科学这么好玩！”','“再难也要闯过去。”','“我就是小小科学家！”','“下一座岛，我们继续出发！”'];
   tabs.innerHTML=keys.map((k,i)=>`<button class="level-tab ${i===0?'active':''}" data-k="${k}" title="${ISLANDS[k].desc}">${ISLANDS[k].icon} ${ISLANDS[k].name}</button>`).join('');
   contents.innerHTML=keys.map((k,i)=>{
     const v=ISLANDS[k];

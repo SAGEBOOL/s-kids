@@ -294,6 +294,27 @@
     html.is-touch #spdNum{font-size:16px;top:28px}
     html.is-touch #spdUnit{top:46px;font-size:7.5px}
   }
+/* ===== 底部悬浮站点信息（玩游戏时自动隐藏） ===== */
+.game-dock{position:fixed;left:0;right:0;bottom:0;z-index:45;
+  background:rgba(6,15,10,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid rgba(82,183,136,.28);
+  padding:.7rem 1rem .85rem;text-align:center;color:#8fa89a;
+  font-size:.74rem;line-height:1.5;
+  transition:opacity .4s ease,transform .4s ease;
+}
+.game-dock.is-hidden{opacity:0;transform:translateY(100%);pointer-events:none}
+.game-dock strong{color:#52b788}
+.gd-sub{margin-top:.2rem}
+.gd-links{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:.45rem}
+.gd-links a{color:#e0a03e;font-size:.72rem;text-decoration:none;border-bottom:1px solid rgba(224,159,62,.35)}
+.gd-links a:hover{color:#52b788;border-color:#52b788}
+.gd-copy{margin-top:.5rem;font-size:.68rem;color:#4a5a50}
+.gd-home{position:absolute;right:1rem;top:.7rem;color:#52b788;font-size:.72rem;text-decoration:none}
+.gd-home:hover{color:#e0a03e}
+@media(max-width:640px){
+  .game-dock{font-size:.68rem;padding:.6rem .8rem .75rem}
+  .gd-home{position:static;display:inline-block;margin-top:.4rem}
+}
 </style>
 </head>
 <body>
@@ -4623,6 +4644,31 @@ loadThree();
 
 })();
 
+</script>
+
+<div class="game-dock" id="gameDock">
+  <a class="gd-home" href="index.html">← 返回主站</a>
+  <p><strong>奇妙科学岛</strong> · 边玩边学的科普互动乐园</p>
+  <p class="gd-sub">6–14 岁 · 对齐 3–6 年级课程 · 地理 · 科学 · 天文 · 物理 · 自然 · 国学</p>
+  <div class="gd-links">
+    <a href="index.html?legal=about">关于我们</a><a href="index.html?legal=privacy">隐私条款</a>
+    <a href="index.html?legal=disclaimer">免责声明</a><a href="index.html?legal=source">数据来源</a>
+    <a href="index.html?legal=custom">课件定制</a>
+  </div>
+  <p class="gd-copy">© 2026 奇妙科学岛 by DSArt + AI DESIGN · All rights reserved.</p>
+</div>
+<script>
+/* 骑行开始（HUD 出现 / 标题隐藏）时自动隐藏悬浮信息，回到标题/结算时恢复 */
+(function(){
+  var dock=document.getElementById('gameDock');if(!dock)return;
+  function sync(){
+    var hud=document.getElementById('hud');
+    var end=document.getElementById('endPanel');
+    var playing=(hud&&hud.classList.contains('on'))&&!(end&&end.classList.contains('on'));
+    dock.classList.toggle('is-hidden',!!playing);
+  }
+  sync();setInterval(sync,300);
+})();
 </script>
 </body>
 </html>
