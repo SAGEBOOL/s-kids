@@ -1463,23 +1463,10 @@ section[id]{scroll-margin-top:76px}
 .special-card h3{margin:0 0 .3rem;font-size:1.1rem;color:#fff}
 .special-card p{margin:0 0 .4rem;font-size:.85rem;color:var(--muted)}
 .special-go{font-size:.8rem;font-weight:700;color:var(--gold)}
-/* 方寸奇迹：整行宽展示卡（宽度 = 航海探险岛 + 史蒂夫环岛冒险 两张之和） */
-.special--wonders{grid-column:1/-1;padding:0;gap:0;overflow:hidden;min-height:210px}
-.wonders-shot{position:relative;flex:0 0 46%;align-self:stretch;overflow:hidden;background:#0d2018}
-.wonders-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s}
-.special--wonders:hover .wonders-shot img{transform:scale(1.04)}
-.wonders-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(27,67,50,.92))}
-.wonders-copy{flex:1;padding:1.6rem 2rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.wonders-eyebrow{display:inline-block;font-size:.68rem;letter-spacing:.14em;color:var(--gold);font-weight:700;margin-bottom:.5rem}
-.special--wonders h3{font-size:1.45rem;margin:0 0 .45rem}
-.special--wonders p{font-size:.88rem;line-height:1.7;max-width:46ch;margin:0 0 .6rem}
-@media(max-width:640px){
-  .special--wonders{flex-direction:column;min-height:0}
-  .wonders-shot{flex:none;width:100%;height:170px}
-  .wonders-shot::after{background:linear-gradient(0deg,rgba(27,67,50,.85),transparent 65%)}
-  .wonders-copy{padding:1.1rem 1.3rem 1.4rem}
-  .special--wonders h3{font-size:1.2rem}
-}
+/* 方寸奇迹：整行宽展示卡，直接用首页截图铺满，保持附件 1440×900 比例 */
+.special--wonders{grid-column:1/-1;display:block;padding:0;gap:0;overflow:hidden;aspect-ratio:1440/900;background:transparent;border:0;border-radius:20px}
+.special--wonders img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s}
+.special--wonders:hover img{transform:scale(1.02)}
 
 .round-bar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem;padding-bottom:1rem;border-bottom:1px solid rgba(82,183,136,.2)}
 .round-label{font-size:.95rem;color:var(--gold);font-weight:700}
@@ -1795,14 +1782,8 @@ section[id]{scroll-margin-top:76px}
         <div class="special-emoji"><img src="assets/steve-adventure.png" alt="史蒂夫环岛冒险" class="steve-img" /></div>
         <div><h3>史蒂夫环岛冒险</h3><p>跟随方块勇士，环岛收集与建造。</p><span class="special-go">开始挑战 →</span></div>
       </article>
-      <article class="special-card special--wonders" data-mod="wonders" tabindex="0" role="button" aria-label="方寸奇迹，世界八大奇迹等距探险">
-        <div class="wonders-shot"><img src="assets/wonders-home.webp" alt="方寸奇迹首页面：拖动地球仪点亮八大奇迹" /></div>
-        <div class="wonders-copy">
-          <span class="wonders-eyebrow">WONDERS IN MINIATURE · 新游上线</span>
-          <h3>方寸奇迹</h3>
-          <p>拖动地球仪，点亮八大奇迹的地理坐标；走进微缩沙盘，亲手选材、运输、砌筑，在故事里读懂力学、材料、地理与气候。</p>
-          <span class="special-go">开始探险 →</span>
-        </div>
+      <article class="special-card special--wonders" data-mod="wonders" tabindex="0" role="button" aria-label="方寸奇迹，点击开始探险">
+        <img src="assets/wonders-home.webp" alt="方寸奇迹 · 世界八大奇迹等距探险，点击开始探险" />
       </article>
     </div>
     <div id="specialGame"></div>
