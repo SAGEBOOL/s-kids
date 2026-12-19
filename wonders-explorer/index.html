@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>方寸奇迹 · 世界八大奇迹等距探险</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+
+  <!-- 首页 -->
+  <div id="homeUI" class="screen home-ui">
+    <div class="home-aurora"></div>
+    <div class="home-grain"></div>
+    <svg id="markerLines" class="marker-lines" aria-hidden="true"></svg>
+    <div id="markers" class="markers"></div>
+
+    <header class="hero">
+      <div class="brand">
+        <span class="brand-seal">奇</span>
+        <div class="brand-txt">
+          <strong>方寸奇迹</strong>
+          <span>WONDERS IN MINIATURE</span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="hero-kicker"><span></span> 世界八大奇迹 · 等距探险建造纪行</p>
+        <h1>把八大奇迹，<br>装进一方<span class="hl">沙盘<svg viewBox="0 0 140 16" preserveAspectRatio="none"><path d="M4 11 C 34 3, 68 15, 100 7 S 128 5, 136 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>。</h1>
+        <p class="hero-sub">拖动地球仪，点亮八大奇迹的地理坐标。走进微缩沙盘，亲手选材、运输、砌筑，在故事与传说里读懂力学、材料、地理与气候。</p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><b id="statDone">0</b><span>/ 8 奇迹已点亮</span></div>
+        <div class="stat"><b id="statSkills">0</b><span>/ 8 技能已掌握</span></div>
+        <div class="stat"><b id="statNotes">0</b><span>条探索手账</span></div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" id="startBtn"><span class="btn-ico">🧭</span><span id="startBtnTxt">开始探险</span></button>
+        <button class="btn btn-ghost btn-lg" id="randomBtn"><span class="btn-ico">🎲</span>随机一座</button>
+      </div>
+
+      <div class="skill-shelf">
+        <div class="shelf-head"><span>技能图鉴</span><i></i><small>完成一座奇迹，点亮一枚徽章</small></div>
+        <div class="shelf-list" id="skillShelf"></div>
+      </div>
+
+      <div class="hero-foot">全部场景、角色与建造过程均由代码实时生成 · 无需联网</div>
+    </header>
+
+    <aside class="dest-panel" id="destPanel">
+      <div class="dest-list-view" id="destListView">
+        <div class="dest-head">
+          <div>
+            <span class="eyebrow">DESTINATIONS</span>
+            <h2>八大奇迹 · 目的地</h2>
+          </div>
+          <span class="compass">✦</span>
+        </div>
+        <div class="dest-list" id="destList"></div>
+        <div class="dest-foot"><span class="dot-live"></span>点击目的地，查看简介并启程</div>
+      </div>
+      <div class="home-card" id="homeCard"></div>
+    </aside>
+
+    <div class="globe-hint" id="globeHint"><span class="mouse-ico"></span>拖动旋转地球 · 点击光点查看奇迹</div>
+    <button class="round-btn home-sound" id="homeSound" title="音效开关">♪</button>
+    <div class="home-credit">拖拽旋转 · 滚轮缩放</div>
+  </div>
+
+  <!-- 内页 -->
+  <div id="stageUI" class="screen stage-ui hidden">
+    <div class="stage-top">
+      <button class="btn btn-paper btn-back" id="backBtn"><span>←</span> 返回地球</button>
+      <div class="stage-title-card">
+        <span class="stage-emblem" id="stageEmblem">🔺</span>
+        <div>
+          <strong id="stageTitle">吉萨大金字塔</strong>
+          <small id="stageSub">埃及 · 吉萨高原</small>
+        </div>
+      </div>
+      <nav class="stepper" id="stepper" aria-label="探险阶段"></nav>
+      <div class="stage-top-right">
+        <button class="round-btn" id="stageSound" title="音效开关">♪</button>
+        <button class="round-btn" id="stageHelp" title="操作说明">?</button>
+      </div>
+    </div>
+
+    <aside class="side-panel" id="sidePanel">
+      <button class="panel-toggle" id="panelToggle" title="收起手册">›</button>
+      <div class="panel-stripe" id="panelStripe"></div>
+      <div class="panel-scroll" id="panelScroll">
+        <div class="panel-head">
+          <span class="eyebrow" id="panelEyebrow">CHAPTER 01</span>
+          <h2 id="panelTitle">勘址</h2>
+          <p id="panelDesc"></p>
+        </div>
+        <div id="panelBody"></div>
+      </div>
+      <div class="panel-foot" id="panelFoot"></div>
+    </aside>
+    <button class="btn btn-paper panel-reopen" id="panelReopen">‹ 展开手册</button>
+
+    <div class="guide-bar" id="guideBar">
+      <span class="guide-wisp"></span>
+      <span id="guideText">欢迎来到沙盘</span>
+    </div>
+
+    <div class="controls-hint" id="controlsHint">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键 移动</span>
+      <span><kbd>点击</kbd> 寻路</span>
+      <span><kbd>E</kbd> 互动</span>
+      <span><kbd>空格</kbd> 建造</span>
+      <span><kbd>右键拖拽</kbd> 转视角</span>
+    </div>
+
+    <div class="minimap-wrap" id="minimapWrap">
+      <div class="minimap-head"><span>沙盘舆图</span><small id="mapCoord">0, 0</small></div>
+      <canvas id="minimap" width="380" height="320"></canvas>
+      <div class="minimap-tools">
+        <button id="rotL" title="向左旋转视角">⟲</button>
+        <button id="zoomOut" title="缩小">−</button>
+        <input type="range" id="zoomRange" min="0.72" max="1.5" step="0.01" value="1" aria-label="缩放">
+        <button id="zoomIn" title="放大">＋</button>
+        <button id="rotR" title="向右旋转视角">⟳</button>
+      </div>
+    </div>
+
+    <div class="stage-toast" id="stageToast"></div>
+  </div>
+
+  <!-- 转场幕布 -->
+  <div id="curtain" class="curtain">
+    <div class="curtain-inner">
+      <div class="curtain-compass"><span></span></div>
+      <div class="curtain-title" id="curtainTitle">正在展开沙盘</div>
+      <div class="curtain-sub" id="curtainSub">LOADING THE DIORAMA</div>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root"></div>
+  <div id="fatal" class="fatal hidden"></div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/wonders-a.js"></script>
+<script src="js/wonders-b.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
