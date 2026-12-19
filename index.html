@@ -1784,7 +1784,7 @@ section[id]{scroll-margin-top:76px}
     <div class="play-intro reveal">
       <div class="section-tag">Interactive · 互动体验</div>
       <h2 class="section-title">游乐场<em>答题闯关</em></h2>
-      <p class="section-desc" style="margin:0 auto">选择一座岛开始答题，答对 2 秒后自动进入下一题。也可以挑战航海探险、史蒂夫环岛冒险与方寸奇迹。</p>
+      <p class="section-desc" style="margin:0 auto">选择一座岛开始答题，答对 2 秒后自动进入下一题。也可以挑战航海探险、史蒂夫环岛冒险、字母拼词、数学射击与方寸奇迹。</p>
     </div>
     <div class="special-grid reveal" id="specialGrid">
       <article class="special-card special--sail" data-mod="sail" tabindex="0" role="button">
@@ -1794,6 +1794,14 @@ section[id]{scroll-margin-top:76px}
       <article class="special-card special--steve" data-mod="steve" tabindex="0" role="button">
         <div class="special-emoji"><img src="assets/steve-adventure.png" alt="史蒂夫环岛冒险" class="steve-img" /></div>
         <div><h3>史蒂夫环岛冒险</h3><p>跟随方块勇士，环岛收集与建造。</p><span class="special-go">开始挑战 →</span></div>
+      </article>
+      <article class="special-card special--word" data-mod="word" tabindex="0" role="button">
+        <div class="special-emoji">🔤</div>
+        <div><h3>字母方块拼词</h3><p>接住下落的字母，拼出正确单词。</p><span class="special-go">开始挑战 →</span></div>
+      </article>
+      <article class="special-card special--math" data-mod="math" tabindex="0" role="button">
+        <div class="special-emoji">🎯</div>
+        <div><h3>数学射击靶场</h3><p>瞄准正确答案，射中算式靶心。</p><span class="special-go">开始挑战 →</span></div>
       </article>
       <article class="special-card special--wonders" data-mod="wonders" tabindex="0" role="button" aria-label="方寸奇迹，点击开始探险">
         <iframe class="wonders-frame" src="wonders-explorer/index.html" title="方寸奇迹 · 世界八大奇迹等距探险" loading="lazy" scrolling="no"></iframe>
@@ -2447,9 +2455,16 @@ function finishSpecial(mod,right){
     else{openSpecial(mod)}
   };
 }
+/* 直接新开独立游戏的卡片（其余仍走内置答题 openSpecial） */
+const SPECIAL_PAGE_LINKS={
+  word:"字母方块拼词游戏.html",
+  math:"数学射击靶场.html",
+  wonders:"wonders-explorer/index.html"
+};
 document.querySelectorAll(".special-card").forEach(card=>{
   const go=()=>{
-    if(card.dataset.mod==="wonders"){window.open("wonders-explorer/index.html","_blank");return}
+    const page=SPECIAL_PAGE_LINKS[card.dataset.mod];
+    if(page){window.open(page,"_blank");return}
     openSpecial(card.dataset.mod);
   };
   card.addEventListener("click",go);
