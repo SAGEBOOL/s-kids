@@ -177,6 +177,18 @@ nav.scrolled{background:rgba(27,67,50,.96)}
   border-color:var(--bright);
   transform:translateY(-3px);
 }
+/* hero / CTA 三按钮等宽等高 */
+.hero-btns,.cta-btns{--cta-btn-w:214px}
+.hero-btns>.btn-primary,.hero-btns>.btn-outline,
+.cta-btns>.btn-primary,.cta-btns>.btn-outline{
+  flex:0 1 var(--cta-btn-w);min-width:0;width:var(--cta-btn-w);
+  min-height:57px;padding:.85rem .8rem;
+  display:inline-flex;align-items:center;justify-content:center;
+  white-space:nowrap;
+}
+@media(max-width:640px){
+  .hero-btns,.cta-btns{--cta-btn-w:100%;gap:.7rem}
+}
 /* 滑板角色沿红线路径滑行，最后停在路径尾端 */
 .hero-skater{
   position:absolute;left:0;top:0;z-index:3;
@@ -806,7 +818,7 @@ section{position:relative;z-index:2;padding:7rem 2rem}
 .journey-step.left .step-num{left:16px}
 .journey-step.right .step-num{right:16px}
 .step-card{
-  position:relative;min-height:96px;border-radius:12px;
+  position:relative;min-height:145px;height:145px;border-radius:12px;
   padding:1.05rem 1.35rem;background:rgba(27,67,50,.42);
   border:1px solid rgba(82,183,136,.08);
   transition:background .3s,border-color .3s,transform .3s;
@@ -820,6 +832,7 @@ section{position:relative;z-index:2;padding:7rem 2rem}
 .step-desc{color:#9bb5a8;font-size:.78rem;line-height:1.6;margin:0}
 @media(max-width:760px){
   .journey-map{grid-template-columns:1fr;column-gap:0;row-gap:1.1rem;padding-left:2.2rem}
+  .step-card{height:auto;min-height:145px}
   .journey-map::before{left:14px;top:5%;bottom:5%}
   .journey-map::after{inset:-1rem -1rem -1rem 0}
   .journey-step.left .step-num,.journey-step.right .step-num{left:14px;right:auto}
@@ -1852,8 +1865,8 @@ section[id]{scroll-margin-top:76px}
       <a href="#playground" class="btn-outline">🎮 体验答题闯关</a>
       <button class="btn-outline" id="freeGameBtn" type="button">▶ 免费游戏</button>
     </div>
-    <p style="margin-top:2.5rem;font-size:1.4rem;color:#fff;font-weight:700">你就是小小科学家。</p>
-    <p style="font-size:.9rem;color:var(--gold);letter-spacing:.12em;margin-top:.4rem">YOU ARE THE LITTLE SCIENTIST</p>
+    <p style="margin-top:2.5rem;font-size:1.4rem;color:#fff;font-weight:700">你就是小小探险家。</p>
+    <p style="font-size:.9rem;color:var(--gold);letter-spacing:.12em;margin-top:.4rem">YOU ARE THE LITTLE EXPLORER</p>
     <div class="cta-skater" aria-hidden="true">
       <video src="assets/skate-loop-alpha.webm" autoplay loop muted playsinline preload="metadata"></video>
     </div>
