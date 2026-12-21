@@ -2446,6 +2446,11 @@ function openSpecial(mod){
   }
   window.__spAcc=0;
   show();
+  // 首次打开时把答题面板滚到视口内，避免点了卡片页面却不动
+  requestAnimationFrame(()=>{
+    const host=document.getElementById("specialGame");
+    if(host)host.scrollIntoView({behavior:"smooth",block:"center"});
+  });
 }
 function finishSpecial(mod,right){
   const host=document.getElementById("specialGame");
@@ -2482,6 +2487,11 @@ document.querySelectorAll(".special-card").forEach(card=>{
   };
   card.addEventListener("click",go);
   card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+});
+/* 方寸奇迹 iframe 内点开始探险 → 新开独立页 */
+window.addEventListener("message",e=>{
+  if(!e||!e.data||e.data.type!=="wonders:openFull")return;
+  window.open("wonders-explorer/index.html","_blank");
 });
 
 /* ===== 神奇的互动科普：卡片点击跳转 3D 交互演示 ===== */

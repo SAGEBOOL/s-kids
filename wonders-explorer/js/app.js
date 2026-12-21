@@ -2,6 +2,9 @@
 (function () {
   const G = window.G;
   const STORE_KEY = 'fangcun_wonders_v1';
+  // 嵌入首页 iframe 时点「开始探险」类入口，改为通知父页新开独立页，不在容器内开玩
+  const inFrame = () => window.self !== window.top;
+  const popout = () => { try { parent.postMessage({ type: 'wonders:openFull' }, '*'); } catch (e) {} };
 
   const App = {
     mode: 'home', transitioning: false, selected: null, modalOpen: false, time: 0, last: 0,
@@ -94,11 +97,13 @@
     /* ---------- 首页 UI ---------- */
     bindUI() {
       document.getElementById('startBtn').addEventListener('click', () => {
+        if (inFrame()) { popout(); return; }
         G.audio.click();
         const next = WONDERS.find(w => !this.state.completed[w.id]) || WONDERS[0];
         this.onMarkerPick(next.id);
       });
       document.getElementById('randomBtn').addEventListener('click', () => {
+        if (inFrame()) { popout(); return; }
         G.audio.click();
         const w = WONDERS[Math.floor(Math.random() * WONDERS.length)];
         this.onMarkerPick(w.id);
@@ -203,7 +208,10 @@
         <button class="card-back" id="cardBack">← 返回目的地列表</button>`;
       card.querySelector('#cardClose').addEventListener('click', () => { G.audio.click(); this.closeCard(); });
       card.querySelector('#cardBack').addEventListener('click', () => { G.audio.click(); this.closeCard(); });
-      card.querySelector('#cardGo').addEventListener('click', () => { G.audio.click(); this.enterWonder(id); });
+      card.querySelector('#cardGo').addEventListener('click', () => {
+        if (inFrame()) { popout(); return; }
+        G.audio.click(); this.enterWonder(id);
+      });
     },
 
     /* ---------- 转场 ---------- */
