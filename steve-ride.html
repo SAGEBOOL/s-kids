@@ -3720,8 +3720,14 @@ function updateWorld(dt, t) {
     if (!car.visible) continue;
     cu.a += cu.dir * cu.spd * dt / (ROAD_R + cu.lane);
     var cr = ROAD_R + cu.lane;
-    car.position.set(Math.cos(cu.a) * cr,
-      (game.map === 'mountain' ? mountainRoadY(cu.a) : 0) + 0.05, Math.sin(cu.a) * cr);
+    var cx = Math.cos(cu.a) * cr, cz = Math.sin(cu.a) * cr;
+    // mountainRoadY 含非整数倍频率，必须用实际位置角度(atan2)取高度；
+    // 否则 cu.a 累积超过 2π 后与路面网格高度不符，车会悬空/陷入地面
+    var cgy = game.map === 'mountain' ? mountainRoadY(Math.atan2(cz, cx)) : 0;
+    // 经过跳台时贴着跳台斜面走，避免穿过台阶
+    var cgh = groundHeightAt(cx, cz);
+    if (cgh.ramp) cgy = cgh.y;
+    car.position.set(cx, cgy + 0.05, cz);
     car.rotation.y = Math.atan2(-Math.sin(cu.a) * cu.dir, Math.cos(cu.a) * cu.dir);
     if (cu.hitCd > 0) cu.hitCd -= dt;
   }
