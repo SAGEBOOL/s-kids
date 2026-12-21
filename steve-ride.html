@@ -3719,12 +3719,30 @@ function updateWorld(dt, t) {
     var car = cars[ci], cu = car.userData;
     if (!car.visible) continue;
     cu.a += cu.dir * cu.spd * dt / (ROAD_R + cu.lane);
-    var cr = ROAD_R + cu.lane;
+    // 跳台避让：跳台横在路中央，AI 车固定车道会插进台阶侧面。
+    // 接近跳台时临时把车道外移到跳台边缘+车身半宽之外，平滑过渡，过后回原车道。
+    var laneNow = cu.lane;
+    if (game.map === 'mountain') {
+      var avoid = 0;
+      for (var ri = 0; ri < rampList.length; ri++) {
+        var rr = rampList[ri], rd = rr.userData;
+        var da = cu.a - Math.atan2(rr.position.z, rr.position.x);
+        da = Math.atan2(Math.sin(da), Math.cos(da));
+        var arc = da * (ROAD_R + cu.lane);
+        if (Math.abs(arc) < rd.l / 2 + 3.6) {
+          var need = rd.w / 2 + 1.75;   // 跳台半宽 + 车身半宽 + 余量
+          if (Math.abs(laneNow) < need) laneNow = (laneNow >= 0 ? 1 : -1) * need;
+        }
+      }
+      if (cu.laneSm === undefined) cu.laneSm = cu.lane;
+      cu.laneSm += (laneNow - cu.laneSm) * Math.min(1, dt * 14);
+      laneNow = cu.laneSm;
+    }
+    var cr = ROAD_R + laneNow;
     var cx = Math.cos(cu.a) * cr, cz = Math.sin(cu.a) * cr;
     // mountainRoadY 含非整数倍频率，必须用实际位置角度(atan2)取高度；
     // 否则 cu.a 累积超过 2π 后与路面网格高度不符，车会悬空/陷入地面
     var cgy = game.map === 'mountain' ? mountainRoadY(Math.atan2(cz, cx)) : 0;
-    // 经过跳台时贴着跳台斜面走，避免穿过台阶
     var cgh = groundHeightAt(cx, cz);
     if (cgh.ramp) cgy = cgh.y;
     car.position.set(cx, cgy + 0.05, cz);
