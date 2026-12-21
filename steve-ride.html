@@ -786,7 +786,7 @@ function start() {
   elbowL = new THREE.Vector3();
   armTgtR = new THREE.Vector3();
   armTgtL = new THREE.Vector3();
-  POLE_FWD = new THREE.Vector3(0, 0.12, 1).normalize();
+  POLE_FWD = new THREE.Vector3(0, 0.28, 1).normalize();
 
   buildLights();
   buildSky();
@@ -1939,7 +1939,7 @@ var WHEEL_R = 0.44;
 var CRANK_R = 0.175;
 var BB = null, HIP_L = null, HIP_R = null;
 var L_THIGH = 0.43, L_SHIN = 0.45;
-var L_UPPER = 0.34, L_FORE = 0.36;
+var L_UPPER = 0.39, L_FORE = 0.41;
 var GRIP_L = null, GRIP_R = null, SHOULDER_L = null, SHOULDER_R = null;
 var PEDAL_OFF = null;
 
@@ -1950,8 +1950,8 @@ var MC_SHOE = 0x4a4a4a, MC_EYE_W = 0xf4f4f4, MC_EYE_P = 0x3a2f7f;
 
 function buildBike() {
   BB = v3(0, 0.30, -0.04);
-  HIP_R = v3(0.115, 1.00, -0.16);
-  HIP_L = v3(-0.115, 1.00, -0.16);
+  HIP_R = v3(0.145, 1.00, -0.26);
+  HIP_L = v3(-0.145, 1.00, -0.26);
   PEDAL_OFF = v3(0, 0.075, 0);
 
   bikeRoot = new THREE.Group();
@@ -2019,13 +2019,13 @@ function buildBike() {
   // --- 座杆 + 车座 ---
   bikeBody.add(tube(seatTop, v3(0, 0.925, -0.31), 0.028, darkMat, 6));
   var saddle = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), std(0x6b4a38, { rough: 0.7 }));
-  saddle.scale.set(0.125, 0.048, 0.22);
-  saddle.position.set(0, 0.945, -0.36);
+  saddle.scale.set(0.095, 0.048, 0.22);
+  saddle.position.set(0, 0.945, -0.30);
   saddle.castShadow = true;
   bikeBody.add(saddle);
   var saddleNose = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 6), std(0x6b4a38, { rough: 0.7 }));
-  saddleNose.scale.set(0.06, 0.035, 0.12);
-  saddleNose.position.set(0, 0.945, -0.21);
+  saddleNose.scale.set(0.05, 0.035, 0.12);
+  saddleNose.position.set(0, 0.945, -0.15);
   bikeBody.add(saddleNose);
 
   // --- 车轮 ---
@@ -2183,16 +2183,16 @@ function makePedal() {
 function makeFoot() {
   var g = new THREE.Group();
   // Minecraft 方块鞋
-  var shoe = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.11, 0.29), std(MC_SHOE, { rough: 0.95 }));
-  shoe.position.set(0, -0.012, 0.06);
+  var shoe = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.09, 0.24), std(MC_SHOE, { rough: 0.95 }));
+  shoe.position.set(0, -0.012, 0.03);
   shoe.castShadow = true;
   g.add(shoe);
-  var sole = new THREE.Mesh(new THREE.BoxGeometry(0.175, 0.035, 0.30), std(0x2f2f2f, { rough: 0.95 }));
-  sole.position.set(0, -0.058, 0.06);
+  var sole = new THREE.Mesh(new THREE.BoxGeometry(0.155, 0.035, 0.25), std(0x2f2f2f, { rough: 0.95 }));
+  sole.position.set(0, -0.058, 0.03);
   g.add(sole);
   // 裤脚（露出一点蓝色，接腿）
-  var cuff = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.05, 0.16), std(MC_PANTS, { rough: 0.92 }));
-  cuff.position.set(0, 0.045, 0.02);
+  var cuff = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.05, 0.15), std(MC_PANTS, { rough: 0.92 }));
+  cuff.position.set(0, 0.045, 0.0);
   g.add(cuff);
   return g;
 }
@@ -2245,28 +2245,28 @@ function buildSteve() {
 
   /* ---------- 躯干：8x12x4 像素的方块身体 ---------- */
   var torso = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.56, 0.20), shirt);
-  torso.position.set(0, 1.26, -0.16);
+  torso.position.set(0, 1.26, -0.26);
   torso.castShadow = true;
   rider.add(torso);
 
   // 下摆（衣服深色边）
   var hem = new THREE.Mesh(new THREE.BoxGeometry(0.386, 0.075, 0.206), shirtD);
-  hem.position.set(0, 1.00, -0.16);
+  hem.position.set(0, 1.00, -0.26);
   rider.add(hem);
 
   // 领口
   var collar = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.045, 0.206), shirtD);
-  collar.position.set(0, 1.522, -0.16);
+  collar.position.set(0, 1.522, -0.26);
   rider.add(collar);
 
   // 背部垫厚（避免侧看太薄）
   var backPad = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.34, 0.04), shirtD);
-  backPad.position.set(0, 1.30, -0.272);
+  backPad.position.set(0, 1.30, -0.372);
   rider.add(backPad);
 
   /* ---------- 头部：8x8x8 的方块脑袋 ---------- */
   headGroup = new THREE.Group();
-  headGroup.position.set(0, 1.575, 0.02);
+  headGroup.position.set(0, 1.575, -0.08);
   rider.add(headGroup);
 
   // pouchMesh 复用为「整颗头」：吃鱼时脑袋鼓一下
@@ -2327,20 +2327,20 @@ function buildSteve() {
   /* ---------- 红围巾（保留飘动） ---------- */
   var scarfMat = std(0xe8504a, { rough: 0.85 });
   var knot = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.10, 0.22), scarfMat);
-  knot.position.set(0, 1.552, -0.12);
+  knot.position.set(0, 1.552, -0.22);
   knot.castShadow = true;
   rider.add(knot);
   for (var s2 = 0; s2 < 4; s2++) {
     var seg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.024, 0.16), scarfMat);
-    seg.position.set(0, 1.552 - s2 * 0.012, -0.25 - s2 * 0.162);
+    seg.position.set(0, 1.552 - s2 * 0.012, -0.35 - s2 * 0.162);
     seg.castShadow = true;
     rider.add(seg);
     scarfSegs.push(seg);
   }
 
   /* ---------- 手臂（双手握车把，两段式带肘关节） ---------- */
-  SHOULDER_L = v3(-0.285, 1.365, -0.08);
-  SHOULDER_R = v3(0.285, 1.365, -0.08);
+  SHOULDER_L = v3(-0.285, 1.365, -0.18);
+  SHOULDER_R = v3(0.285, 1.365, -0.18);
   armR = makeArm(SHOULDER_R, GRIP_R, 1);
   armL = makeArm(SHOULDER_L, GRIP_L, -1);
 
